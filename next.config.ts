@@ -1,5 +1,33 @@
 import type {NextConfig} from 'next';
 
+// Explicit image host allowlist. `hostname: '**'` turned /_next/image into an open proxy
+// (anyone could make our server fetch and re-serve arbitrary URLs).
+// Product photos come from the Syncro API: put the photo host (e.g. the R2 public domain)
+// in NEXT_PUBLIC_IMAGE_HOSTS (comma-separated) or they won't load.
+const hostOf = (url?: string) => {
+  try {
+    return url ? new URL(url).hostname : '';
+  } catch {
+    return '';
+  }
+};
+const imageHosts = [
+  'tgdistribuidora.com.br',
+  'syncroos.com.br',
+  'firstclassdev.com.br',
+  'encrypted-tbn0.gstatic.com',
+  'yt3.googleusercontent.com',
+  'images.unsplash.com',
+  // brand logos hotlinked from partner sites
+  'jflalarmes.com.br',
+  'falasegura.com.br',
+  'distriseg.com.br',
+  'claumon.com.br',
+  'alphadigi.com.br',
+  hostOf(process.env.NEXT_PUBLIC_SYNCRO_URL),
+  ...(process.env.NEXT_PUBLIC_IMAGE_HOSTS ?? '').split(',').map((h) => h.trim()),
+].filter(Boolean);
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   typescript: {
@@ -15,16 +43,11 @@ const nextConfig: NextConfig = {
     // (components/loja/ProdutoDetalhe.tsx). O Next 16 só aceita o que está aqui.
     qualities: [75, 90],
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-        pathname: '/**',
-      },
-      {
-        protocol: 'http',
-        hostname: '**',
-        pathname: '/**',
-      },
+      ...imageHosts.map((hostname) => ({ protocol: 'https' as const, hostname, pathname: '/**' })),
+      // Dev only: the Syncro running on localhost over http.
+      ...(process.env.NODE_ENV !== 'production'
+        ? [{ protocol: 'http' as const, hostname: 'localhost', pathname: '/**' }]
+        : []),
     ],
   },
   output: 'standalone',
