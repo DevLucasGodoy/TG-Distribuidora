@@ -421,6 +421,7 @@ export default function Footer() {
           >
             © {new Date().getFullYear()} TG Distribuidora
             <span className="hidden sm:inline"> — Todos os direitos reservados.</span>
+            {" · "}<span className="normal-case">v{process.env.NEXT_PUBLIC_APP_VERSION}</span>
           </p>
           <p className="text-neutral-400 text-[10px] font-body uppercase tracking-widest">
             Desenvolvido pela{" "}

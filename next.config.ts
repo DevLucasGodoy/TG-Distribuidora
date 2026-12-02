@@ -1,4 +1,8 @@
 import type {NextConfig} from 'next';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+
+const {version} = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
 
 // Explicit image host allowlist. `hostname: '**'` turned /_next/image into an open proxy
 // (anyone could make our server fetch and re-serve arbitrary URLs).
@@ -30,6 +34,7 @@ const imageHosts = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: {NEXT_PUBLIC_APP_VERSION: version},
   typescript: {
     ignoreBuildErrors: false,
   },
