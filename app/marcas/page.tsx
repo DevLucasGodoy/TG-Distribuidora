@@ -129,7 +129,9 @@ export default function MarcasPage() {
       name: "Líder",
       category: "Alarmes",
       desc: "Interfonia, porteiros, alarmes, sensores e cercas elétricas.",
-      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRARdJLN0-TOExN5m9V_i1k7MGY8vjiq7Sgfg&s",
+      // Logo enviado pela TG em 04/12/2026 (o da busca do Google estava errado).
+      img: "/marcas/lider-logo.webp",
+      fundo: "#042468",
     },
     {
       name: "Movimento",
@@ -154,6 +156,13 @@ export default function MarcasPage() {
       fundo: "#0f1e7b",
       escala: 2.2,
     },
+    {
+      name: "Nuvia",
+      category: "Climatização",
+      desc: "Ar-condicionado split inverter de 9.000 a 24.000 BTUs.",
+      img: "/marcas/nuvia.webp",
+      fundo: "#000000",
+    },
   ];
 
   const categories = [
@@ -166,6 +175,7 @@ export default function MarcasPage() {
     "Fontes e Energia",
     "Acessórios",
     "Proteção Perimetral",
+    "Climatização",
   ];
 
   // As marcas em destaque têm faixa própria acima E continuam na grade:
