@@ -81,8 +81,9 @@ filial que o visitante escolher.
   then `npm install`. `npm audit fix --force` will try to downgrade Next — do **not** run it.
 - **`next-env.d.ts` churns.** Its import path flips between `.next/types` (after build) and
   `.next/dev/types` (after dev). Harmless; don't fight it.
-- **Images:** `next.config.ts` allows any remote host (`hostname: '**'`). Many product/brand
-  images are hotlinked external URLs.
+- **Images:** `next.config.ts` uses an explicit host allowlist (`imageHosts`) — `hostname: '**'`
+  made `/_next/image` an open proxy. New hotlinked image host? Add it to `imageHosts`.
+  Product photos from the Syncro need their host in `NEXT_PUBLIC_IMAGE_HOSTS` (comma-separated).
 
 ## SEO / AEO
 
