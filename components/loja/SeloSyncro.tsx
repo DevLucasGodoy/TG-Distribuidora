@@ -1,4 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
+import { Poppins } from "next/font/google";
+
+// Fonte da logo do Syncro OS (Poppins Bold), só no nome da marca.
+const poppins = Poppins({ weight: "700", subsets: ["latin"], display: "swap" });
 
 /**
  * Assinatura do Syncro OS na loja. O catálogo inteiro (produto, foto, oferta,
@@ -11,30 +15,13 @@ import { ArrowUpRight } from "lucide-react";
 const VERDE = "#00bf63";
 const SITE_SYNCRO = "https://syncroos.com.br/?utm_source=tgdistribuidora&utm_medium=loja";
 
-/** Marca: rede de nós (o mapa do logo, simplificado para caber em 20px). */
-function MarcaSyncro({ className = "w-5 h-5" }: { className?: string }) {
-  const nos: [number, number][] = [
-    [4, 6], [11, 3], [19, 5], [8, 12], [16, 11], [12, 19], [20, 17],
-  ];
-  const fios: [number, number][] = [
-    [0, 1], [1, 2], [0, 3], [1, 3], [1, 4], [2, 4], [3, 4], [3, 5], [4, 5], [4, 6], [5, 6],
-  ];
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      {fios.map(([a, b]) => (
-        <line key={`${a}-${b}`} x1={nos[a][0]} y1={nos[a][1]} x2={nos[b][0]} y2={nos[b][1]} stroke={VERDE} strokeWidth={1.1} />
-      ))}
-      <circle cx={16} cy={11} r={3.2} fill="#ffcd00" opacity={0.55} />
-      {nos.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={1.7} fill={VERDE} />
-      ))}
-    </svg>
-  );
-}
+// Sem ícone (05/12/2026, decisão do usuário): a marca do Syncro é um mapa em
+// rede de traço fino e não fica legível em 14-36 px. O nome na fonte da logo
+// basta como assinatura.
 
 function NomeSyncro({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-headline font-black tracking-tight ${className}`}>
+    <span className={`${poppins.className} tracking-tight whitespace-nowrap ${className}`}>
       <span className="text-neutral-900">Syncro</span> <span style={{ color: VERDE }}>OS</span>
     </span>
   );
@@ -54,9 +41,6 @@ export function CartaoSyncro() {
       aria-label="Catálogo ao vivo do Syncro OS — conheça o Syncro OS"
       className="group flex items-center gap-3 rounded-2xl bg-white border border-neutral-100 shadow-sm px-3.5 py-2.5 hover:border-neutral-200 transition-colors"
     >
-      <span className="shrink-0 w-9 h-9 rounded-xl bg-neutral-50 border border-neutral-100 flex items-center justify-center">
-        <MarcaSyncro className="w-5 h-5" />
-      </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5 text-sm text-on-surface">
           <span className="relative flex w-1.5 h-1.5 shrink-0">
@@ -86,7 +70,6 @@ export function SeloViaSyncro() {
       title="Catálogo, estoque e ofertas fornecidos pelo Syncro OS"
       className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-neutral-500 hover:border-neutral-300 transition-colors"
     >
-      <MarcaSyncro className="w-3.5 h-3.5" />
       Dados ao vivo do <NomeSyncro className="text-[11px]" />
     </a>
   );
