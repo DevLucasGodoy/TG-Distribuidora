@@ -125,7 +125,7 @@ export default async function ProdutoPage({ params }: Props) {
         }}
       />
       <Navbar />
-      <main className="pt-20 md:pt-24 pb-24">
+      <main id="conteudo" className="pt-20 md:pt-24 pb-24">
         <ProdutoDetalhe produto={produto} formato={formatoPreco} relacionados={similares} />
       </main>
       <Footer />

@@ -8,6 +8,7 @@
 // fechar a aba; nada é gravado em servidor até o visitante enviar.
 
 import React from "react";
+import { useFocoPreso } from "@/components/useFocoPreso";
 import FotoProduto from "@/components/loja/FotoProduto";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -160,17 +161,16 @@ function PainelLista() {
   const [filial, setFilial] = React.useState<number | null>(null);
   const [enviando, setEnviando] = React.useState(false);
   const [erro, setErro] = React.useState<string | null>(null);
+  const painel = React.useRef<HTMLElement>(null);
+  useFocoPreso(painel, aberta, fechar);
 
   React.useEffect(() => {
     if (!aberta) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && fechar();
-    window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [aberta, fechar]);
+  }, [aberta]);
 
   // As filiais que atendem só são buscadas quando a lista abre pela primeira vez.
   React.useEffect(() => {
@@ -224,9 +224,11 @@ function PainelLista() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={fechar}
+            aria-hidden
             className="absolute inset-0 bg-neutral-950/50 backdrop-blur-sm"
           />
           <motion.aside
+            ref={painel}
             role="dialog"
             aria-modal="true"
             aria-label="Lista de orçamento"

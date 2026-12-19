@@ -6,14 +6,20 @@ import ProdutosPage from "./Catalogo";
 // Igual ao POR_PAGINA do Catalogo.tsx (valor de módulo client não atravessa para o servidor).
 const POR_PAGINA = 24;
 import { SITE_URL, jsonLdGraph } from "@/lib/seo";
-import { buscarVitrine, hrefProduto, lojaConfigurada, tituloProduto } from "@/lib/vitrine";
+import { buscarCategorias, buscarVitrine, hrefProduto, lojaConfigurada, tituloProduto } from "@/lib/vitrine";
 
 export const revalidate = 300;
 
 export default async function Page() {
-  const inicial = lojaConfigurada
-    ? await buscarVitrine({ destaque: "mais_vendidos", limit: POR_PAGINA }).catch(() => null)
-    : null;
+  // Tudo em paralelo; o que falhar vira null e o navegador busca de novo.
+  const [inicial, promocao, novidades, categorias] = lojaConfigurada
+    ? await Promise.all([
+        buscarVitrine({ destaque: "mais_vendidos", limit: POR_PAGINA }).catch(() => null),
+        buscarVitrine({ destaque: "promocao", limit: 16 }).catch(() => null),
+        buscarVitrine({ destaque: "novidades", limit: 16 }).catch(() => null),
+        buscarCategorias().catch(() => null),
+      ])
+    : [null, null, null, null];
 
   return (
     <>
@@ -36,7 +42,7 @@ export default async function Page() {
           }}
         />
       ) : null}
-      <ProdutosPage inicial={inicial} />
+      <ProdutosPage dados={{ inicial, promocao, novidades, categorias }} />
     </>
   );
 }

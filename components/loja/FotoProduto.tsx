@@ -79,7 +79,9 @@ export default function FotoProduto({
             ? { ...style, maxWidth: real.w * ampliacaoMax, maxHeight: real.h * ampliacaoMax, margin: "auto" }
             : style
         }
-        className={`mix-blend-multiply transition-[opacity,transform] duration-500 ${carregada ? "opacity-100" : "opacity-0"} ${className}`}
+        // Foto com `priority` é candidata a LCP: nada de esconder até o JS
+        // hidratar; o pulso por trás cobre o tempo de download.
+        className={`mix-blend-multiply transition-[opacity,transform] duration-500 ${carregada || resto.priority ? "opacity-100" : "opacity-0"} ${className}`}
       />
     </>
   );

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ScrollProgress } from "@/components/Motion";
 import { BotaoLista } from "@/components/loja/ListaOrcamento";
+import { useFocoPreso } from "@/components/useFocoPreso";
 
 /**
  * Barra do topo no desenho do header-2 (@efferd, 21st.dev): faixa reta no
@@ -73,10 +74,17 @@ export default function Navbar() {
   const ativo = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
+  const menu = React.useRef<HTMLDivElement>(null);
+  const fecharMenu = React.useCallback(() => setAberto(false), []);
+  useFocoPreso(menu, aberto, fecharMenu);
+
   React.useEffect(() => {
     document.body.style.overflow = aberto ? "hidden" : "";
+    // Com o menu aberto, a página atrás sai do Tab e do leitor de tela.
+    document.getElementById("conteudo")?.toggleAttribute("inert", aberto);
     return () => {
       document.body.style.overflow = "";
+      document.getElementById("conteudo")?.removeAttribute("inert");
     };
   }, [aberto]);
 
@@ -143,6 +151,7 @@ export default function Navbar() {
               onClick={() => setAberto(!aberto)}
               aria-label={aberto ? "Fechar menu" : "Abrir menu"}
               aria-expanded={aberto}
+              aria-controls="menu-celular"
               className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-neutral-200 bg-white text-on-surface hover:bg-neutral-50"
             >
               <IconeMenu aberto={aberto} className="size-5" />
@@ -153,6 +162,8 @@ export default function Navbar() {
 
       {/* Menu do celular: a tela inteira abaixo da barra. */}
       <div
+        ref={menu}
+        id="menu-celular"
         className={`pointer-events-auto fixed top-16 right-0 bottom-0 left-0 z-50 flex-col overflow-hidden border-y border-neutral-200 bg-white/95 backdrop-blur-lg md:hidden ${
           aberto ? "flex" : "hidden"
         }`}

@@ -39,6 +39,13 @@ function useCelular() {
   return cel;
 }
 
+/** Cartão mais longe da frente fica mais apagado (mínimo 0,3). */
+function opacidadeDe(angulo: number, rotacao: number) {
+  const relativo = (angulo + (rotacao % 360) + 360) % 360;
+  const distancia = Math.abs(relativo > 180 ? 360 - relativo : relativo);
+  return Math.max(0.3, 1 - distancia / 180);
+}
+
 export function GaleriaCircular({
   itens,
   velocidade = 0.02,
@@ -46,7 +53,14 @@ export function GaleriaCircular({
   itens: ItemVitrine[];
   velocidade?: number;
 }) {
-  const [rotacao, setRotacao] = React.useState(0);
+  // O giro vai direto no DOM (refs), não no state: state a cada quadro era
+  // ~60 re-renders/s da galeria inteira. O state guarda só o cartão da frente
+  // (muda pouco), que decide o tabIndex.
+  const [frente, setFrente] = React.useState(0);
+  const anel = React.useRef<HTMLDivElement>(null);
+  const cartoes = React.useRef<(HTMLDivElement | null)[]>([]);
+  const raiz = React.useRef<HTMLDivElement>(null);
+  const visivel = React.useRef(true);
   const [arrastando, setArrastando] = React.useState(false);
   const reduzir = useReduzirMovimento();
   const cel = useCelular();
@@ -77,8 +91,18 @@ export function GaleriaCircular({
     return () => window.removeEventListener("scroll", rolar);
   }, [reduzir]);
 
+  // Fora da tela não gasta quadro.
+  React.useEffect(() => {
+    const el = raiz.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => (visivel.current = e.isIntersecting));
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   React.useEffect(() => {
     let quadro = 0;
+    let frenteAtual = -1;
     const girar = () => {
       if (!arraste.current) {
         if (alvo.current != null) {
@@ -95,12 +119,23 @@ export function GaleriaCircular({
           rot.current += velocidade;
         }
       }
-      setRotacao(rot.current);
+      if (visivel.current) {
+        const r = rot.current;
+        if (anel.current) anel.current.style.transform = `rotateY(${r}deg)`;
+        cartoes.current.forEach((c, n) => {
+          if (c) c.style.opacity = String(opacidadeDe(n * passo, r));
+        });
+        const f = (((Math.round(-r / passo) % itens.length) + itens.length) % itens.length);
+        if (f !== frenteAtual) {
+          frenteAtual = f;
+          setFrente(f);
+        }
+      }
       quadro = requestAnimationFrame(girar);
     };
     quadro = requestAnimationFrame(girar);
     return () => cancelAnimationFrame(quadro);
-  }, [velocidade, reduzir]);
+  }, [velocidade, reduzir, passo, itens.length]);
 
   // Arrastar na horizontal (mouse ou dedo) gira o anel; o dedo na vertical
   // continua rolando a página (touch-action: pan-y).
@@ -153,6 +188,7 @@ export function GaleriaCircular({
 
   return (
     <div
+      ref={raiz}
       role="region"
       aria-label="Produtos em destaque"
       aria-roledescription="carrossel"
@@ -178,16 +214,16 @@ export function GaleriaCircular({
         else if (e.key === "ArrowRight") ir(-1);
       }}
     >
-      <div className="relative w-full h-full" style={{ transform: `rotateY(${rotacao}deg)`, transformStyle: "preserve-3d" }}>
+      <div ref={anel} className="relative w-full h-full" style={{ transformStyle: "preserve-3d" }}>
         {itens.map((it, n) => {
           const angulo = n * passo;
-          const relativo = (angulo + (rotacao % 360) + 360) % 360;
-          const distancia = Math.abs(relativo > 180 ? 360 - relativo : relativo);
-          const opacidade = Math.max(0.3, 1 - distancia / 180);
           const nome = tituloProduto(it.descricao);
           return (
             <div
               key={it.codProd}
+              ref={(el) => {
+                cartoes.current[n] = el;
+              }}
               role="group"
               aria-label={nome}
               className="absolute"
@@ -199,13 +235,13 @@ export function GaleriaCircular({
                 marginLeft: -larg / 2,
                 marginTop: -alt / 2,
                 transform: `rotateY(${angulo}deg) translateZ(${raio}px)`,
-                opacity: opacidade,
+                opacity: opacidadeDe(angulo, 0),
                 transition: "opacity 0.3s linear",
               }}
             >
               <Link
                 href={hrefProduto(it)}
-                tabIndex={distancia < passo / 2 ? 0 : -1}
+                tabIndex={n === frente ? 0 : -1}
                 draggable={false}
                 onFocus={() => (sobre.current = true)}
                 onBlur={() => (sobre.current = false)}

@@ -188,7 +188,7 @@ export default function MarcasPage() {
     <div className="min-h-screen bg-surface selection:bg-primary/20">
       <Navbar />
 
-      <main className="pt-16">
+      <main id="conteudo" className="pt-16">
         {/* Hero Section */}
         <section className="relative py-12 md:py-24 overflow-hidden">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">

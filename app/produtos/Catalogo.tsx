@@ -46,16 +46,24 @@ import {
 
 const POR_PAGINA = 24; // igual em page.tsx
 
-/** `inicial`: 1ª página dos mais vendidos, buscada no servidor (page.tsx). */
-export default function ProdutosPage({ inicial }: { inicial: RespostaVitrine | null }) {
+/** O que page.tsx (servidor) já buscou. `null` = não buscou ou falhou: o navegador busca. */
+export type DadosServidor = {
+  inicial: RespostaVitrine | null;
+  promocao: RespostaVitrine | null;
+  novidades: RespostaVitrine | null;
+  categorias: Categoria[] | null;
+};
+
+export default function ProdutosPage({ dados }: { dados: DadosServidor }) {
+  const { inicial } = dados;
   return (
     <div className="min-h-screen bg-surface selection:bg-primary/20">
       <Navbar />
-      <main className="pt-20 md:pt-24 pb-24">
+      <main id="conteudo" className="pt-20 md:pt-24 pb-24">
         {/* useSearchParams tira o Catalogo do HTML pré-renderizado; o fallback
             entrega título e produtos ao Google sem depender do JS. */}
         <Suspense fallback={<CatalogoEstatico inicial={inicial} />}>
-          <Catalogo inicial={inicial} />
+          <Catalogo dados={dados} />
         </Suspense>
       </main>
       <Footer />
@@ -99,7 +107,8 @@ function CatalogoEstatico({ inicial }: { inicial: RespostaVitrine | null }) {
   );
 }
 
-function Catalogo({ inicial }: { inicial: RespostaVitrine | null }) {
+function Catalogo({ dados }: { dados: DadosServidor }) {
+  const { inicial } = dados;
   const router = useRouter();
   const params = useSearchParams();
   const q = (params.get("q") ?? "").trim();
@@ -110,7 +119,7 @@ function Catalogo({ inicial }: { inicial: RespostaVitrine | null }) {
   const inicio = !q && !depto && !secao;
   const destaque = inicio ? ("mais_vendidos" as const) : undefined;
 
-  const [categorias, setCategorias] = React.useState<Categoria[]>([]);
+  const [categorias, setCategorias] = React.useState<Categoria[]>(dados.categorias ?? []);
   // Abriu sem filtro e o servidor já trouxe a 1ª página: começa com ela.
   const semente = inicio ? inicial : null;
   const pularBusca = React.useRef(Boolean(semente));
@@ -128,9 +137,9 @@ function Catalogo({ inicial }: { inicial: RespostaVitrine | null }) {
   React.useEffect(() => setTexto(q), [q]);
 
   React.useEffect(() => {
-    if (!lojaConfigurada) return;
+    if (!lojaConfigurada || dados.categorias) return;
     buscarCategorias().then(setCategorias).catch(() => setCategorias([]));
-  }, []);
+  }, [dados.categorias]);
 
   React.useEffect(() => {
     if (!lojaConfigurada) {
@@ -358,6 +367,7 @@ function Catalogo({ inicial }: { inicial: RespostaVitrine | null }) {
             <>
               <FaixaDestaque
                 destaque="promocao"
+                semente={dados.promocao}
                 selo="Em promoção"
                 titulo="Ofertas"
                 icone={<Tag className="w-3.5 h-3.5" />}
@@ -366,6 +376,7 @@ function Catalogo({ inicial }: { inicial: RespostaVitrine | null }) {
               />
               <FaixaDestaque
                 destaque="novidades"
+                semente={dados.novidades}
                 selo="Acabou de chegar"
                 titulo="Novidades"
                 icone={<Sparkles className="w-3.5 h-3.5" />}
@@ -448,27 +459,29 @@ function FaixaDestaque({
   icone,
   rotuloAnterior,
   rotuloProximo,
+  semente,
 }: {
   destaque: "promocao" | "novidades";
+  semente: RespostaVitrine | null;
   selo: string;
   titulo: string;
   icone: React.ReactNode;
   rotuloAnterior: string;
   rotuloProximo: string;
 }) {
-  const [itens, setItens] = React.useState<ItemVitrine[] | null>(null);
-  const [formato, setFormato] = React.useState<FormatoPreco>("um");
+  const [itens, setItens] = React.useState<ItemVitrine[] | null>(semente?.itens ?? null);
+  const [formato, setFormato] = React.useState<FormatoPreco>(semente?.formatoPreco ?? "um");
   const trilho = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    if (!lojaConfigurada) return;
+    if (!lojaConfigurada || semente) return;
     buscarVitrine({ destaque, limit: 16 })
       .then((r) => {
         setItens(r.itens);
         setFormato(r.formatoPreco);
       })
       .catch(() => setItens([]));
-  }, [destaque]);
+  }, [destaque, semente]);
 
   if (!itens?.length) return null;
   const rolar = (dir: number) =>

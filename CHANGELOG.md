@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.5] — 2026-12-19
+
+### Ajustes
+
+- Loja: fotos dos primeiros produtos aparecem sem esperar o carregamento da página.
+- Loja: ofertas, novidades e categorias já chegam junto com a página.
+- Galeria de destaques mais leve no celular.
+- Navegação por teclado: lista de orçamento, foto ampliada e menu do celular prendem o foco e fecham com Esc; novo atalho "Pular para o conteúdo".
+
 ## [2.0.4] — 2026-12-19
 
 ### Correções

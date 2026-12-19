@@ -106,6 +106,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${inter.variable} ${manrope.variable}`}>
       <body suppressHydrationWarning className="antialiased bg-[#fbf9f8] text-[#1b1c1c]">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        >
+          Pular para o conteúdo
+        </a>
         {/* Dados estruturados globais: identidade da empresa + site.
             Lidos por Google (rich results) e por assistentes de IA. */}
         <script

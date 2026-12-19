@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useFocoPreso } from "@/components/useFocoPreso";
 import FotoProduto from "@/components/loja/FotoProduto";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -582,9 +583,12 @@ function FotoAmpliada({
   fechar: () => void;
 }) {
   const total = imagens.length;
+  const caixa = React.useRef<HTMLDivElement>(null);
+  // Foco preso + Esc + devolve o foco à miniatura ao fechar.
+  useFocoPreso(caixa, true, fechar);
   React.useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
-      if (e.key === "Escape") fechar();
+      if (e.key === "ArrowLeft" && total > 1) ir(-1);
       else if (e.key === "ArrowLeft" && total > 1) ir(-1);
       else if (e.key === "ArrowRight" && total > 1) ir(1);
     };
@@ -598,7 +602,7 @@ function FotoAmpliada({
   }, [fechar, ir, total]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-[100] bg-white">
+    <div ref={caixa} role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-[100] bg-white">
       <div className="absolute inset-0 p-4 sm:p-12" onClick={fechar}>
         <div className="relative w-full h-full">
           <FotoProduto

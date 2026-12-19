@@ -148,7 +148,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-surface selection:bg-primary/20">
       <Navbar />
 
-      <main className="pt-16">
+      <main id="conteudo" className="pt-16">
         {/* Hero Section — empilhado até o lg; lado a lado só no desktop */}
         <section className="relative lg:min-h-[800px] flex items-center overflow-hidden bg-surface py-8 md:py-12 lg:py-0">
           {/* Halos decorativos que respiram atrás do conteúdo */}
