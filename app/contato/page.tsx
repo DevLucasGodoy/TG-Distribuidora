@@ -4,7 +4,7 @@ import React, { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   PhoneCall,
   Mail,
@@ -44,7 +44,7 @@ function SuccessBanner() {
   if (!showSuccess) return null;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
@@ -64,7 +64,7 @@ function SuccessBanner() {
           <X className="w-5 h-5" />
         </button>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -102,7 +102,7 @@ export default function ContatoPage() {
             </StaggerItem>
           </Stagger>
           <Reveal className="lg:col-span-5 flex flex-col items-center lg:items-end" direction="left" delay={0.2}>
-            <motion.div
+            <m.div
               whileHover={{ y: -4 }}
               transition={{ type: 'spring', stiffness: 320, damping: 20 }}
               className="bg-neutral-100 p-6 md:p-8 rounded-xl w-full max-w-sm text-center lg:text-right"
@@ -111,7 +111,7 @@ export default function ContatoPage() {
               <a className="text-2xl md:text-3xl font-headline font-extrabold text-primary hover:text-primary-container transition-colors" href="tel:6730323090">
                 67 3032-3090
               </a>
-            </motion.div>
+            </m.div>
           </Reveal>
         </section>
 
@@ -120,7 +120,7 @@ export default function ContatoPage() {
           <div className="max-w-7xl mx-auto">
             <Reveal>
               <h2 className="text-2xl sm:text-3xl font-headline font-bold mb-8 md:mb-12 flex items-center gap-4">
-                <motion.span
+                <m.span
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
@@ -266,7 +266,7 @@ export default function ContatoPage() {
                   Usamos seus dados só para responder este contato. O envio passa pelo serviço
                   FormSubmit. Veja a <Link href="/privacidade" className="underline hover:text-primary">Política de Privacidade</Link>.
                 </p>
-                <motion.button
+                <m.button
                   whileHover={{ y: -2, scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 20 }}
@@ -278,7 +278,7 @@ export default function ContatoPage() {
                     className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-white/25 skew-x-12 opacity-0 group-hover:opacity-100 group-hover:animate-shimmer"
                   />
                   <span className="relative">Enviar mensagem</span>
-                </motion.button>
+                </m.button>
               </form>
             </Reveal>
           </div>

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.1] — 2026-12-19
+
+### Ajustes
+
+- Site mais rápido no celular: menos JavaScript de animação e páginas Início e Sobre montadas no servidor. A foto principal da home aparece em cerca de 1,7 s (antes 3,1 s) e a loja responde mais rápido ao toque.
+- Filtro de categorias em Marcas sem a animação de deslize.
+
 ## [2.3.0] — 2026-12-19
 
 ### Novidades

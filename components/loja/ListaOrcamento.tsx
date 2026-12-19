@@ -11,7 +11,7 @@ import React from "react";
 import { useFocoPreso } from "@/components/useFocoPreso";
 import FotoProduto from "@/components/loja/FotoProduto";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { X, Minus, Plus, Trash2, MessageCircle, ClipboardList, Loader2 } from "lucide-react";
 import {
   ErroLoja,
@@ -140,7 +140,7 @@ export function BotaoLista({ className = "" }: { className?: string }) {
       <ClipboardList className="w-5 h-5" />
       <AnimatePresence>
         {total > 0 && (
-          <motion.span
+          <m.span
             key={total}
             initial={{ scale: 0.4, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -148,7 +148,7 @@ export function BotaoLista({ className = "" }: { className?: string }) {
             className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[10px] font-bold tabular-nums flex items-center justify-center"
           >
             {total}
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
     </button>
@@ -219,7 +219,7 @@ function PainelLista() {
     <AnimatePresence>
       {aberta && (
         <div className="fixed inset-0 z-[100]">
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -227,7 +227,7 @@ function PainelLista() {
             aria-hidden
             className="absolute inset-0 bg-neutral-950/50 backdrop-blur-sm"
           />
-          <motion.aside
+          <m.aside
             ref={painel}
             role="dialog"
             aria-modal="true"
@@ -390,7 +390,7 @@ function PainelLista() {
                 </p>
               </footer>
             )}
-          </motion.aside>
+          </m.aside>
         </div>
       )}
     </AnimatePresence>

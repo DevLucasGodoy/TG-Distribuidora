@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
   ShieldCheck,
@@ -68,7 +68,7 @@ export default function MarcasPage() {
         {/* Hero Section */}
         <section className="relative py-12 md:py-24 overflow-hidden">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               className="lg:col-span-7 space-y-6 text-center lg:text-left"
@@ -86,8 +86,8 @@ export default function MarcasPage() {
                 Garantimos procedência e suporte técnico especializado para cada
                 solução.
               </p>
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               className="lg:col-span-5 relative hidden sm:block"
@@ -110,7 +110,7 @@ export default function MarcasPage() {
                   Garantia de Originalidade
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -198,8 +198,7 @@ export default function MarcasPage() {
                       >
                         {/* Pílula que desliza entre as categorias */}
                         {isActive && (
-                          <motion.span
-                            layoutId="activeBrandCategory"
+                          <m.span
                             transition={{ type: "spring", stiffness: 400, damping: 32 }}
                             className="absolute inset-0 bg-primary rounded-full shadow-lg shadow-primary/20"
                           />

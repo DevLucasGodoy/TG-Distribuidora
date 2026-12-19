@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Plus } from 'lucide-react';
 import { FAQ } from '@/lib/seo';
 import { Reveal } from '@/components/Motion';
@@ -70,7 +70,7 @@ export default function FaqSection() {
                     Se fosse desmontada (AnimatePresence), o texto sumiria do
                     HTML pré-renderizado e o schema FAQPage ficaria sem o
                     conteúdo visível correspondente — o que o Google penaliza. */}
-                <motion.div
+                <m.div
                   initial={false}
                   animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
                   transition={{ duration: 0.28, ease: 'easeInOut' }}
@@ -85,7 +85,7 @@ export default function FaqSection() {
                   >
                     {item.answer}
                   </p>
-                </motion.div>
+                </m.div>
               </div>
             );
           })}

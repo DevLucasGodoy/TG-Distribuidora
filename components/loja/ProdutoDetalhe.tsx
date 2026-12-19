@@ -4,7 +4,7 @@ import React from "react";
 import { useFocoPreso } from "@/components/useFocoPreso";
 import FotoProduto from "@/components/loja/FotoProduto";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import {
   Check,
@@ -170,7 +170,7 @@ export default function ProdutoDetalhe({
                 className="flex-1 min-w-0 h-11 px-4 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors"
               >
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
+                  <m.span
                     key={acabouDeAdicionar ? "ok" : "add"}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -179,7 +179,7 @@ export default function ProdutoDetalhe({
                   >
                     {acabouDeAdicionar ? <Check className="h-5 w-5" /> : <ClipboardList className="h-5 w-5" />}
                     {acabouDeAdicionar ? "Adicionado" : "Adicionar"}
-                  </motion.span>
+                  </m.span>
                 </AnimatePresence>
               </button>
               <button
@@ -507,7 +507,7 @@ function Galeria({ imagens, alt }: { imagens: (string | null)[]; alt: string }) 
   return (
     <div className="flex flex-col gap-4">
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div
+        <m.div
           key={i}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -537,7 +537,7 @@ function Galeria({ imagens, alt }: { imagens: (string | null)[]; alt: string }) 
               </span>
             </button>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
       {total > 1 && (
         <div className="flex gap-1">

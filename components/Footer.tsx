@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { m, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   PhoneCall,
   MapPin,
@@ -96,7 +96,7 @@ function BackToTop() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.button
+        <m.button
           type="button"
           aria-label="Voltar ao topo"
           onClick={() =>
@@ -111,7 +111,7 @@ function BackToTop() {
           className="tap-target fixed bottom-5 right-5 md:bottom-6 md:right-6 z-50 w-12 h-12 rounded-full bg-primary text-white shadow-xl shadow-primary/30 flex items-center justify-center"
         >
           <ArrowUp className="w-5 h-5" />
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );
@@ -141,7 +141,7 @@ export default function Footer() {
 
           {/* No celular os dois botões dividem a linha. */}
           <div className="grid grid-cols-2 sm:flex sm:flex-row sm:justify-center items-stretch sm:items-center gap-2 sm:gap-3 w-full lg:w-auto">
-            <motion.a
+            <m.a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -165,7 +165,7 @@ export default function Footer() {
               <span className="sm:hidden">WhatsApp</span>
               <span className="hidden sm:inline">Falar no WhatsApp</span>
               <ArrowRight className="hidden sm:block w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </motion.a>
+            </m.a>
 
             <a
               href={`tel:${SITE_PHONE}`}
@@ -199,7 +199,7 @@ export default function Footer() {
           </p>
           <div className="flex gap-2 md:gap-3">
             {socials.map(({ label, href, Icon }) => (
-              <motion.a
+              <m.a
                 key={label}
                 href={href}
                 target="_blank"
@@ -211,7 +211,7 @@ export default function Footer() {
                 className="tap-target w-9 h-9 rounded-full bg-white border border-neutral-200 flex items-center justify-center text-neutral-600 hover:bg-primary hover:text-white hover:border-primary transition-colors"
               >
                 <Icon />
-              </motion.a>
+              </m.a>
             ))}
           </div>
         </StaggerItem>

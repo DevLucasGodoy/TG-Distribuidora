@@ -126,6 +126,7 @@ filial que o visitante escolher.
 
 ## Animação
 
+- **LazyMotion**: `components/MotionProvider.tsx` (no layout raiz) carrega só `domAnimation`, em modo `strict`. Use `m.div` (de `motion/react`, ou `motion/react-m` em server component), **nunca `motion.div`** — quebra em runtime. `layout`/`layoutId`/`drag` não estão no pacote.
 - `components/Motion.tsx` — primitivas compartilhadas: `Reveal` (entra ao aparecer na
   viewport), `Stagger` + `StaggerItem` (entrada escalonada, `lift` faz o hover),
   `CountUp` (números que contam, aceita "15+", "3k+", "24/7"), `Parallax` e

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Manrope } from 'next/font/google';
 import './globals.css';
 import { ListaOrcamentoProvider } from '@/components/loja/ListaOrcamento';
+import MotionProvider from '@/components/MotionProvider';
 import {
   SITE_URL,
   SITE_NAME,
@@ -123,7 +124,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: jsonLdGraph([organizationSchema, websiteSchema]),
           }}
         />
-        <ListaOrcamentoProvider>{children}</ListaOrcamentoProvider>
+        <MotionProvider>
+          <ListaOrcamentoProvider>{children}</ListaOrcamentoProvider>
+        </MotionProvider>
       </body>
     </html>
   );

@@ -10,7 +10,7 @@
 
 import React from "react";
 import {
-  motion,
+  m,
   animate,
   useInView,
   useReducedMotion,
@@ -69,7 +69,7 @@ export function Reveal({
   as = "div",
 }: RevealProps) {
   const reduced = useReducedMotion();
-  const Tag = motion[as] as typeof motion.div;
+  const Tag = m[as] as typeof m.div;
 
   if (reduced) {
     return <Tag className={className}>{children}</Tag>;
@@ -105,7 +105,7 @@ export function Stagger({
   as?: "div" | "section" | "ul" | "li";
 }) {
   const reduced = useReducedMotion();
-  const Tag = motion[as] as typeof motion.div;
+  const Tag = m[as] as typeof m.div;
 
   if (reduced) {
     return <Tag className={className}>{children}</Tag>;
@@ -148,7 +148,7 @@ export function StaggerItem({
   as?: "div" | "li" | "article";
 }) {
   const reduced = useReducedMotion();
-  const Tag = motion[as] as typeof motion.div;
+  const Tag = m[as] as typeof m.div;
 
   if (reduced) {
     return <Tag className={className}>{children}</Tag>;
@@ -252,9 +252,9 @@ export function Parallax({
   }
 
   return (
-    <motion.div ref={ref} className={className} style={{ y }}>
+    <m.div ref={ref} className={className} style={{ y }}>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -268,7 +268,7 @@ export function ScrollProgress() {
   });
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{ scaleX }}
       className="fixed top-0 left-0 right-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-primary via-primary-container to-secondary-container"
