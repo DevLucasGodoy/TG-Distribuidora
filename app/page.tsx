@@ -3,7 +3,10 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+
+// Link de verdade (crawler segue, abre em nova aba) com a mola do Motion.
+const MotionLink = motion.create(Link);
 import {
   ArrowRight,
   ShieldCheck,
@@ -134,15 +137,17 @@ export default function HomePage() {
   const nextTestimonial = () => goTo(currentTestimonial + 1, 1);
   const prevTestimonial = () => goTo(currentTestimonial - 1, -1);
 
-  // Avanço automático, pausado quando o cursor está sobre o carrossel.
+  // Avanço automático, pausado com o cursor ou o foco do teclado no carrossel
+  // e desligado para quem pede menos movimento (WCAG 2.2.2).
+  const reduzir = useReducedMotion();
   React.useEffect(() => {
-    if (!autoPlay) return;
+    if (!autoPlay || reduzir) return;
     const timer = setInterval(() => {
       setDirection(1);
       setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
     }, 7000);
     return () => clearInterval(timer);
-  }, [autoPlay, testimonials.length]);
+  }, [autoPlay, reduzir, testimonials.length]);
 
   return (
     <div className="min-h-screen bg-surface selection:bg-primary/20">
@@ -200,15 +205,15 @@ export default function HomePage() {
                 {/* Borda em opacidade cheia: o `/30` anterior foi escrito contra um
                     token inexistente (a classe era descartada no build), então nunca
                     chegou a ser calibrado — a 30% o contorno ficaria invisível. */}
-                <motion.button
-                  onClick={() => (window.location.href = "/contato")}
+                <MotionLink
+                  href="/contato"
                   whileHover={{ y: -3, scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 360, damping: 20 }}
                   className="px-8 py-4 border border-outline-variant text-primary rounded-lg font-bold text-lg hover:bg-surface-container-low hover:border-primary transition-colors"
                 >
                   Entrar em Contato
-                </motion.button>
+                </MotionLink>
               </StaggerItem>
             </Stagger>
 
@@ -236,7 +241,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute bottom-0 left-3 sm:left-6 lg:left-0 w-[88%] sm:w-[60%] lg:w-[70%] p-4 sm:p-6 bg-white/80 backdrop-blur-xl rounded-2xl border border-white/20 shadow-2xl z-20 animate-float text-left"
+                className="absolute bottom-0 left-3 sm:left-6 lg:left-0 w-[88%] sm:w-[60%] lg:w-[70%] p-4 sm:p-6 bg-white/95 md:bg-white/80 md:backdrop-blur-xl rounded-2xl border border-white/20 shadow-2xl z-20 animate-float text-left"
               >
                 <div className="flex items-center gap-2 mb-2 text-primary">
                   <MapPin className="w-5 h-5" />
@@ -398,6 +403,10 @@ export default function HomePage() {
               className="relative max-w-4xl mx-auto"
               onMouseEnter={() => setAutoPlay(false)}
               onMouseLeave={() => setAutoPlay(true)}
+              onFocus={() => setAutoPlay(false)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) setAutoPlay(true);
+              }}
             >
               {/* No celular as setas sairiam por cima do texto: viram uma
                   linha de controles abaixo, junto dos indicadores. */}

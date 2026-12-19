@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.1] — 2026-12-19
+
+### Ajustes
+
+- Home: botão "Entrar em Contato" virou link de verdade (abre em nova aba, o Google segue).
+- Home: depoimentos param de passar sozinhos quando o teclado está neles ou quando o sistema pede menos movimento.
+- Home: cartão sobre a foto principal mais leve no celular.
+
 ## [2.2.0] — 2026-12-19
 
 ### Novidades
