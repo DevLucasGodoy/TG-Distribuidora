@@ -61,7 +61,8 @@ async function relacionados(p: Produto): Promise<ItemVitrine[]> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dados = await carregar((await params).produto);
-  if (!dados) return { title: "Produto não encontrado", robots: { index: false } };
+  // Sem canonical: o herdado do layout (/produtos) contradiria o noindex.
+  if (!dados) return { title: "Produto não encontrado", robots: { index: false }, alternates: { canonical: null } };
   const p = dados.produto;
   const nome = tituloProduto(p.descricao);
   const description = `${nome}${p.marca ? ` ${p.marca}` : ""} — código ${p.codProd}. Segurança eletrônica com pronta entrega em Mato Grosso do Sul. Peça seu orçamento pelo WhatsApp.`;
@@ -91,6 +92,7 @@ export default async function ProdutoPage({ params }: Props) {
     "@type": "Product",
     "@id": `${SITE_URL}${hrefProduto(produto)}#produto`,
     name: nome,
+    description: `${nome}${produto.marca ? ` ${produto.marca}` : ""} — código ${produto.codProd}. Segurança eletrônica com pronta entrega em Mato Grosso do Sul.`,
     sku: String(produto.codProd),
     ...(produto.marca ? { brand: { "@type": "Brand", name: produto.marca } } : {}),
     ...(produto.imagens.length ? { image: produto.imagens } : {}),
@@ -100,10 +102,18 @@ export default async function ProdutoPage({ params }: Props) {
             "@type": "Offer",
             priceCurrency: "BRL",
             price: produto.precoAvista.toFixed(2),
-            availability:
-              produto.disponibilidade === "indisponivel"
-                ? "https://schema.org/OutOfStock"
-                : "https://schema.org/InStock",
+            itemCondition: "https://schema.org/NewCondition",
+            seller: { "@id": `${SITE_URL}/#organization` },
+            // Mesma faixa da tela; sem faixa no Syncro, o schema não inventa.
+            ...(produto.disponibilidade
+              ? {
+                  availability: {
+                    disponivel: "https://schema.org/InStock",
+                    ultimas: "https://schema.org/LimitedAvailability",
+                    indisponivel: "https://schema.org/OutOfStock",
+                  }[produto.disponibilidade],
+                }
+              : {}),
             url: `${SITE_URL}${hrefProduto(produto)}`,
           },
         }

@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.2.0] — 2026-12-19
+
+### Novidades
+
+- Política de Privacidade (LGPD), com link no rodapé e aviso no formulário de contato.
+- Arquivo /llms.txt para assistentes de IA (ChatGPT, Perplexity, Gemini) citarem a TG com dados corretos.
+- Página de erro 404 própria, com busca e atalhos para a loja e o contato.
+
+### Ajustes
+
+- Formulário de contato: campos ligados aos rótulos, preenchimento automático, foco visível no teclado, proteção contra spam e aviso de sucesso lido pelo leitor de tela.
+- Fotos otimizadas em AVIF quando o navegador aceita.
+- Cor da barra do navegador no celular e ícone ao salvar o site na tela inicial.
+- Dados para o Google: busca do site, produto mais completo (condição, vendedor, últimas unidades) e sitemap mais limpo.
+
 ## [2.1.0] — 2026-12-19
 
 ### Novidades

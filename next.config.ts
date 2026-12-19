@@ -77,6 +77,8 @@ const nextConfig: NextConfig = {
     // 75 = padrão (miniaturas e cartões); 90 = foto grande do produto
     // (components/loja/ProdutoDetalhe.tsx). O Next 16 só aceita o que está aqui.
     qualities: [75, 90],
+    // AVIF primeiro (bem menor que WebP); navegador sem AVIF recebe WebP.
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       ...imageHosts.map((hostname) => ({ protocol: 'https' as const, hostname, pathname: '/**' })),
       // Dev only: the Syncro running on localhost over http.

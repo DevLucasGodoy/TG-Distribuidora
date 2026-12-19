@@ -27,6 +27,12 @@
 }
 
 @layer base {
+  /* Foco do teclado sempre visível (WCAG 2.4.7). Só :focus-visible: o clique do mouse não pinta. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
   body {
     @apply font-body bg-background text-on-surface;
     /* `clip` em vez de `hidden`: corta o estouro horizontal (halos, cards

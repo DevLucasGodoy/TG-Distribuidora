@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Manrope } from 'next/font/google';
 import './globals.css';
 import { ListaOrcamentoProvider } from '@/components/loja/ListaOrcamento';
@@ -24,6 +24,9 @@ const manrope = Manrope({
 });
 
 const TITLE = 'TG Distribuidora | Segurança Eletrônica em Mato Grosso do Sul';
+
+// Cor da barra do navegador no celular (a mesma do --color-primary).
+export const viewport: Viewport = { themeColor: '#98001b' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -193,7 +193,7 @@ export const websiteSchema = {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/produtos?brand={search_term_string}`,
+      urlTemplate: `${SITE_URL}/produtos?q={search_term_string}`,
     },
     'query-input': 'required name=search_term_string',
   },

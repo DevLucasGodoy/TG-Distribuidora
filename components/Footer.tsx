@@ -69,6 +69,7 @@ const navLinks = [
   { label: "Produtos", href: "/produtos" },
   { label: "Contato", href: "/contato" },
   { label: "Perguntas Frequentes", href: "/contato#faq" },
+  { label: "Política de Privacidade", href: "/privacidade" },
 ];
 
 function whatsappUrl(e164: string, city: string) {

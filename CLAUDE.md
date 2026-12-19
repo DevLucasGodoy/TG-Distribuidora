@@ -147,6 +147,7 @@ filial que o visitante escolher.
   (não duplique endereço/telefone aqui); telefone E.164 é formatado por `formatPhone`.
 - `app/page.tsx` — home; testimonials carousel array lives here.
 - `app/lojas/[cidade]/page.tsx` — página de cada filial (SEO local), gerada de `UNITS` em `lib/seo.ts` (`slug`, `img`, `resumo`). Filial nova = item novo em `UNITS`; página, sitemap e schema saem sozinhos.
+- `app/llms.txt/route.ts` → /llms.txt, `app/privacidade/page.tsx`, `app/not-found.tsx`. A política descreve só o que o site faz (FormSubmit, lista no localStorage, sem cookies de rastreamento): mudou isso, atualize a política.
 - `old/` — legacy PHP/CodeIgniter site, reference only. Do not edit.
 
 ## Notes

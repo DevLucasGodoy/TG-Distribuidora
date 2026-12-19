@@ -19,6 +19,8 @@ import {
 // Import estático de propósito: o texto do FAQ precisa sair no HTML
 // pré-renderizado para o Google e os bots de IA lerem sem executar JS.
 import FaqSection from '@/components/FaqSection';
+import Link from 'next/link';
+import { SITE_URL, SITE_EMAIL } from '@/lib/seo';
 import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -48,7 +50,7 @@ function SuccessBanner() {
       exit={{ opacity: 0, y: -20 }}
       className="fixed top-4 left-1/2 -translate-x-1/2 z-50"
     >
-      <div className="flex items-center gap-4 bg-green-50 border border-green-200 rounded-lg px-6 py-4 shadow-lg">
+      <div role="status" className="flex items-center gap-4 bg-green-50 border border-green-200 rounded-lg px-6 py-4 shadow-lg">
         <CheckCircle className="w-6 h-6 text-green-600 shrink-0" />
         <div>
           <p className="font-bold text-green-900">Mensagem enviada com sucesso!</p>
@@ -56,6 +58,7 @@ function SuccessBanner() {
         </div>
         <button
           onClick={() => setDismissed(true)}
+          aria-label="Fechar aviso"
           className="ml-4 text-green-600 hover:text-green-800 transition-colors"
         >
           <X className="w-5 h-5" />
@@ -230,22 +233,24 @@ export default function ContatoPage() {
               </div>
             </Reveal>
             <Reveal className="lg:col-span-7" direction="left" distance={40} delay={0.1}>
-              <form action="https://formsubmit.co/contato@tgdistribuidora.com.br" method="POST" className="space-y-8 p-8 bg-white/50 backdrop-blur-lg rounded-2xl border border-neutral-100 shadow-xl">
+              <form action={`https://formsubmit.co/${SITE_EMAIL}`} method="POST" className="space-y-8 p-8 bg-white/50 backdrop-blur-lg rounded-2xl border border-neutral-100 shadow-xl">
                 <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_next" value="https://tgdistribuidora.com.br/contato?success=true" />
+                <input type="hidden" name="_next" value={`${SITE_URL}/contato?success=true`} />
+                {/* Armadilha anti-spam: humano não vê nem preenche; robô preenche e o FormSubmit descarta. */}
+                <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-2">
-                    <label className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Nome Completo</label>
-                    <input name="name" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:ring-0 focus:border-primary transition-all" placeholder="Seu nome" type="text" required/>
+                    <label htmlFor="contato-nome" className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Nome Completo</label>
+                    <input id="contato-nome" autoComplete="name" name="name" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:border-primary transition-all" placeholder="Seu nome" type="text" required/>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Endereço de E-mail</label>
-                    <input name="email" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:ring-0 focus:border-primary transition-all" placeholder="exemplo@empresa.com.br" type="email" required/>
+                    <label htmlFor="contato-email" className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Endereço de E-mail</label>
+                    <input id="contato-email" autoComplete="email" name="email" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:border-primary transition-all" placeholder="exemplo@empresa.com.br" type="email" required/>
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Assunto</label>
-                  <select name="subject" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:ring-0 focus:border-primary transition-all" required>
+                  <label htmlFor="contato-assunto" className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Assunto</label>
+                  <select id="contato-assunto" name="subject" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:border-primary transition-all" required>
                     <option value="">Selecione um assunto...</option>
                     <option value="Dúvidas Gerais">Dúvidas Gerais</option>
                     <option value="Suporte Técnico">Suporte Técnico</option>
@@ -254,9 +259,13 @@ export default function ContatoPage() {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Sua Mensagem</label>
-                  <textarea name="message" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:ring-0 focus:border-primary transition-all resize-none" placeholder="Como podemos ajudar você hoje?" rows={4} required></textarea>
+                  <label htmlFor="contato-mensagem" className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Sua Mensagem</label>
+                  <textarea id="contato-mensagem" name="message" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:border-primary transition-all resize-none" placeholder="Como podemos ajudar você hoje?" rows={4} required></textarea>
                 </div>
+                <p className="text-xs text-on-surface-variant">
+                  Usamos seus dados só para responder este contato. O envio passa pelo serviço
+                  FormSubmit. Veja a <Link href="/privacidade" className="underline hover:text-primary">Política de Privacidade</Link>.
+                </p>
                 <motion.button
                   whileHover={{ y: -2, scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
@@ -268,7 +277,7 @@ export default function ContatoPage() {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-white/25 skew-x-12 opacity-0 group-hover:opacity-100 group-hover:animate-shimmer"
                   />
-                  <span className="relative">Enviar Mensagem Segura</span>
+                  <span className="relative">Enviar mensagem</span>
                 </motion.button>
               </form>
             </Reveal>

@@ -16,6 +16,7 @@ const ROUTES: Route[] = [
   { path: '/contato', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/sobre', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/first-class-dev', priority: 0.3, changeFrequency: 'yearly' },
+  { path: '/privacidade', priority: 0.2, changeFrequency: 'yearly' },
   // Páginas das filiais (app/lojas/[cidade]), geradas de UNITS.
   ...UNITS.map((u) => ({ path: urlUnidade(u), priority: 0.8, changeFrequency: 'monthly' as const })),
 ];
@@ -44,12 +45,11 @@ async function urlsProdutos(): Promise<string[]> {
   return urls;
 }
 
+// Sem lastModified: `new Date()` dizia que tudo mudou a cada pedido, e o
+// Google passa a ignorar o campo. Ponha uma data real se um dia houver.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
-
   const fixas = ROUTES.map((route) => ({
     url: `${SITE_URL}${route.path === '/' ? '' : route.path}`,
-    lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
