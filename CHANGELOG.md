@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.3.0] — 2026-12-19
+
+### Novidades
+
+- Página própria para cada marca parceira (Hikvision, JFL, Garen, Rossi e as demais), com os produtos da marca no catálogo e links para as unidades.
+
+### Correções
+
+- Dados para o Google sem trilha duplicada nas páginas de produto.
+
 ## [2.2.1] — 2026-12-19
 
 ### Ajustes

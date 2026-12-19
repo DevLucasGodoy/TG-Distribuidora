@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BRANDS, SITE_URL, breadcrumbSchema, jsonLdGraph } from '@/lib/seo';
+import { BRANDS, SITE_URL } from '@/lib/seo';
 
 const description = `Revenda autorizada de ${BRANDS.slice(0, 6).join(
   ', '
@@ -18,31 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-const brandsSchema = {
-  '@type': 'ItemList',
-  '@id': `${SITE_URL}/marcas#marcas`,
-  name: 'Marcas representadas pela TG Distribuidora',
-  numberOfItems: BRANDS.length,
-  itemListElement: BRANDS.map((brand, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    item: { '@type': 'Brand', name: brand },
-  })),
-};
-
+// O JSON-LD de /marcas fica em page.tsx: aqui ele vazaria para /marcas/[marca].
 export default function MarcasLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLdGraph([
-            brandsSchema,
-            breadcrumbSchema([{ name: 'Marcas', path: '/marcas' }]),
-          ]),
-        }}
-      />
-      {children}
-    </>
-  );
+  return children;
 }

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL, UNITS, urlUnidade } from '@/lib/seo';
+import { PARCEIROS, urlMarca } from '@/lib/marcas';
 import { buscarVitrine, hrefProduto, lojaConfigurada } from '@/lib/vitrine';
 
 type Route = {
@@ -19,6 +20,8 @@ const ROUTES: Route[] = [
   { path: '/privacidade', priority: 0.2, changeFrequency: 'yearly' },
   // Páginas das filiais (app/lojas/[cidade]), geradas de UNITS.
   ...UNITS.map((u) => ({ path: urlUnidade(u), priority: 0.8, changeFrequency: 'monthly' as const })),
+  // Páginas das marcas (app/marcas/[marca]), geradas de PARCEIROS.
+  ...PARCEIROS.map((m) => ({ path: urlMarca(m.name), priority: 0.7, changeFrequency: 'weekly' as const })),
 ];
 
 // Mesmo cache da página do produto: o Syncro é consultado no máximo a cada 5 min.

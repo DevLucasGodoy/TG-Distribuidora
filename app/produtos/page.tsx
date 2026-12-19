@@ -5,7 +5,7 @@ import ProdutosPage from "./Catalogo";
 
 // Igual ao POR_PAGINA do Catalogo.tsx (valor de módulo client não atravessa para o servidor).
 const POR_PAGINA = 24;
-import { SITE_URL, jsonLdGraph } from "@/lib/seo";
+import { SITE_URL, breadcrumbSchema, jsonLdGraph } from "@/lib/seo";
 import { buscarCategorias, buscarVitrine, hrefProduto, lojaConfigurada, tituloProduto } from "@/lib/vitrine";
 
 export const revalidate = 300;
@@ -23,6 +23,12 @@ export default async function Page() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdGraph([breadcrumbSchema([{ name: "Produtos", path: "/produtos" }])]),
+        }}
+      />
       {inicial?.itens.length ? (
         <script
           type="application/ld+json"
