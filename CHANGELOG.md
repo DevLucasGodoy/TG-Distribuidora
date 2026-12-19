@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.6.1] — 2026-12-19
+
+### Ajustes
+
+- Páginas das lojas: botão "Como chegar" e mapa da unidade.
+- Selo "Revenda autorizada · Nota fiscal · Garantia de fábrica" na home e no catálogo.
+- Dados para o Google: produto disponível para retirada nas filiais.
+- Código sem avisos do verificador (lint).
+
 ## [2.6.0] — 2026-12-19
 
 ### Novidades

@@ -92,7 +92,11 @@ export default function Navbar() {
   }, [aberto]);
 
   // Trocar de página fecha o menu do celular.
-  React.useEffect(() => setAberto(false), [pathname]);
+  const [rotaAnterior, setRotaAnterior] = React.useState(pathname);
+  if (pathname !== rotaAnterior) {
+    setRotaAnterior(pathname);
+    setAberto(false);
+  }
 
   const flutuando = rolou && !aberto;
 

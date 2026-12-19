@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProdutoDetalhe from "@/components/loja/ProdutoDetalhe";
 import Link from "next/link";
-import { SITE_URL, breadcrumbSchema, jsonLdGraph } from "@/lib/seo";
+import { SITE_URL, UNITS, breadcrumbSchema, jsonLdGraph, urlUnidade } from "@/lib/seo";
 import { brandSchema, parceiroDe } from "@/lib/marcas";
 import { guiasRelacionados, urlGuia } from "@/lib/guias";
 import {
@@ -115,6 +115,9 @@ export default async function ProdutoPage({ params }: Props) {
             price: produto.precoAvista.toFixed(2),
             itemCondition: "https://schema.org/NewCondition",
             seller: { "@id": `${SITE_URL}/#organization` },
+            // A TG não entrega pelo site: o produto é retirado/negociado na filial.
+            availableAtOrFrom: UNITS.map((u) => ({ "@id": `${SITE_URL}${urlUnidade(u)}#loja` })),
+            availableDeliveryMethod: "http://purl.org/goodrelations/v1#DeliveryModePickUp",
             // Mesma faixa da tela; sem faixa no Syncro, o schema não inventa.
             ...(produto.disponibilidade
               ? {

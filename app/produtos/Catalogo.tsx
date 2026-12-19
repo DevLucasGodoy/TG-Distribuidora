@@ -35,6 +35,7 @@ import { Reveal } from "@/components/Motion";
 import ProdutoCard from "@/components/loja/ProdutoCard";
 import { useListaOrcamento } from "@/components/loja/ListaOrcamento";
 import WhatsAppFiliais from "@/components/WhatsAppFiliais";
+import SeloConfianca from "@/components/SeloConfianca";
 import {
   buscarCategorias,
   buscarVitrine,
@@ -91,6 +92,7 @@ function CatalogoEstatico({ inicial }: { inicial: RespostaVitrine | null }) {
           <h1 className="text-3xl md:text-5xl font-headline font-black tracking-tighter text-on-surface mb-3 md:mb-4">
             Segurança eletrônica <span className="text-primary">a pronta entrega.</span>
           </h1>
+          <SeloConfianca className="justify-center mb-2" />
         </div>
       </section>
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10">
@@ -127,15 +129,23 @@ function Catalogo({ dados }: { dados: DadosServidor }) {
   const [itens, setItens] = React.useState<ItemVitrine[]>(semente?.itens ?? []);
   const [formato, setFormato] = React.useState<FormatoPreco>(semente?.formatoPreco ?? "um");
   const [cursor, setCursor] = React.useState<number | null>(semente?.proximoCursor ?? null);
+  // Sem Syncro configurado o estado já nasce em erro (não muda em runtime).
   const [estado, setEstado] = React.useState<"carregando" | "pronto" | "mais" | "erro">(
-    semente ? "pronto" : "carregando",
+    !lojaConfigurada ? "erro" : semente ? "pronto" : "carregando",
   );
-  const [erro, setErro] = React.useState<string | null>(null);
+  const [erro, setErro] = React.useState<string | null>(
+    lojaConfigurada ? null : "O catálogo está indisponível no momento.",
+  );
   const [menuAberto, setMenuAberto] = React.useState(false);
   const [filtroCat, setFiltroCat] = React.useState("");
   const [texto, setTexto] = React.useState(q);
 
-  React.useEffect(() => setTexto(q), [q]);
+  // Busca mudou pela URL (voltar do navegador, link): o campo acompanha.
+  const [qAnterior, setQAnterior] = React.useState(q);
+  if (q !== qAnterior) {
+    setQAnterior(q);
+    setTexto(q);
+  }
 
   React.useEffect(() => {
     if (!lojaConfigurada || dados.categorias) return;
@@ -143,11 +153,7 @@ function Catalogo({ dados }: { dados: DadosServidor }) {
   }, [dados.categorias]);
 
   React.useEffect(() => {
-    if (!lojaConfigurada) {
-      setEstado("erro");
-      setErro("O catálogo está indisponível no momento.");
-      return;
-    }
+    if (!lojaConfigurada) return;
     if (pularBusca.current) {
       pularBusca.current = false;
       return;
@@ -234,6 +240,7 @@ function Catalogo({ dados }: { dados: DadosServidor }) {
               confia, com estoque em Dourados, Campo Grande, Ponta Porã e Três Lagoas. Monte sua
               lista e um vendedor da sua filial responde com o orçamento pelo WhatsApp.
             </p>
+            <SeloConfianca className="justify-center mt-4" />
           </Reveal>
           <div className="w-full max-w-2xl flex flex-col items-center gap-3">
           <form

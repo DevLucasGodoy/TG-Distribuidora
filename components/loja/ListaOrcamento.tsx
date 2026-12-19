@@ -81,6 +81,8 @@ export function ListaOrcamentoProvider({ children }: { children: React.ReactNode
   // Lê depois de montar: o HTML pré-renderizado sai com a lista vazia e não
   // diverge na hidratação.
   React.useEffect(() => {
+    // localStorage só existe no navegador: ler aqui é a sincronização certa.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setItens(lerStorage());
     carregou.current = true;
   }, []);

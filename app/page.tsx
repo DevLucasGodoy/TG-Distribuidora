@@ -1,3 +1,4 @@
+import SeloConfianca from "@/components/SeloConfianca";
 import WhatsAppFiliais from "@/components/WhatsAppFiliais";
 import React from "react";
 import Image from "next/image";
@@ -90,6 +91,7 @@ export default function HomePage() {
                   energia solar. Revenda autorizada Hikvision,
                   com pronta entrega em quatro unidades no estado.
                 </p>
+                <SeloConfianca className="justify-center lg:justify-start -mt-4 mb-10" />
               </StaggerItem>
               <StaggerItem className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start">
                 <Link

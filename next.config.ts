@@ -38,6 +38,8 @@ const imageHosts = [
 // inline (hidratação, JSON-LD) sem nonce.
 const csp = [
   "default-src 'self'",
+  // Mapa embutido nas páginas de filial (/lojas/<cidade>).
+  "frame-src https://www.google.com https://maps.google.com",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://unpkg.com",
   `img-src 'self' data: blob: https://*.tile.openstreetmap.org https://unpkg.com ${imageHosts.map((h) => `https://${h}`).join(' ')}`,

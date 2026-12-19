@@ -39,6 +39,8 @@ export default function FotoProduto({
   const [real, setReal] = React.useState<{ w: number; h: number } | null>(null);
   const ref = React.useRef<HTMLImageElement>(null);
 
+  // Leitura do DOM (img.complete) após montar: não há como saber antes.
+  /* eslint-disable react-hooks/set-state-in-effect */
   React.useEffect(() => {
     setFalhou(false);
     // Foto já em cache pode terminar antes da hidratação, e aí o onLoad não
@@ -48,6 +50,7 @@ export default function FotoProduto({
     setCarregada(pronta);
     setReal(pronta ? { w: img.naturalWidth, h: img.naturalHeight } : null);
   }, [src]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!src || falhou) {
     return (

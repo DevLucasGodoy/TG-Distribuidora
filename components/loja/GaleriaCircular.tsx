@@ -15,29 +15,20 @@ import { buscarVitrine, hrefProduto, lojaConfigurada, tituloProduto, type ItemVi
  * fundo branco, nome e marca no degradê de baixo) e leva à página dele.
  * Quem pediu menos movimento no sistema vê o anel parado.
  */
-function useReduzirMovimento() {
-  const [reduzir, setReduzir] = React.useState(false);
-  React.useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduzir(mq.matches);
-    const mudou = () => setReduzir(mq.matches);
-    mq.addEventListener("change", mudou);
-    return () => mq.removeEventListener("change", mudou);
-  }, []);
-  return reduzir;
+/** Media query ao vivo; no servidor (e na hidratação) vale `false`. */
+function useMidia(consulta: string) {
+  return React.useSyncExternalStore(
+    (avisar) => {
+      const mq = window.matchMedia(consulta);
+      mq.addEventListener("change", avisar);
+      return () => mq.removeEventListener("change", avisar);
+    },
+    () => window.matchMedia(consulta).matches,
+    () => false,
+  );
 }
-
-function useCelular() {
-  const [cel, setCel] = React.useState(false);
-  React.useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    setCel(mq.matches);
-    const mudou = () => setCel(mq.matches);
-    mq.addEventListener("change", mudou);
-    return () => mq.removeEventListener("change", mudou);
-  }, []);
-  return cel;
-}
+const useReduzirMovimento = () => useMidia("(prefers-reduced-motion: reduce)");
+const useCelular = () => useMidia("(max-width: 767px)");
 
 /** Cartão mais longe da frente fica mais apagado (mínimo 0,3). */
 function opacidadeDe(angulo: number, rotacao: number) {

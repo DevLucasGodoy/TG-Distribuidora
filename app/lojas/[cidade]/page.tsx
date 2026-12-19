@@ -76,6 +76,7 @@ export default async function LojaPage({ params }: Props) {
     ? ((await buscarCategorias().catch(() => [])) ?? []).filter((c) => c.quantidade >= MIN_PRODUTOS_CATEGORIA)
     : [];
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${u.street}, ${u.city}, MS`)}`;
+  const rota = `https://www.google.com/maps/dir/?api=1&destination=${u.lat},${u.lng}`;
 
   return (
     <div className="min-h-screen bg-surface selection:bg-primary/20">
@@ -154,9 +155,14 @@ export default async function LojaPage({ params }: Props) {
                 <br />
                 {u.city} – MS
               </address>
-              <a href={mapa} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-primary hover:underline">
-                Abrir no mapa
-              </a>
+              <div className="flex flex-wrap gap-4">
+                <a href={rota} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-primary hover:underline">
+                  Como chegar
+                </a>
+                <a href={mapa} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-primary hover:underline">
+                  Abrir no mapa
+                </a>
+              </div>
             </div>
             <div className="rounded-xl border border-neutral-200 bg-white p-6">
               <Phone className="w-6 h-6 text-primary mb-3" />
@@ -178,6 +184,17 @@ export default async function LojaPage({ params }: Props) {
               <h2 className="font-headline font-bold text-on-surface mb-2">Horário</h2>
               <p className="text-on-surface-variant">{HORARIO_TEXTO}</p>
             </div>
+          </div>
+
+          {/* Mapa embutido sem chave de API; lazy para não pesar no LCP. */}
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-10">
+            <iframe
+              title={`Mapa da TG Distribuidora em ${u.city}`}
+              src={`https://maps.google.com/maps?q=${u.lat},${u.lng}&z=16&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-[320px] md:h-[420px] rounded-2xl border-0"
+            />
           </div>
 
           {categorias.length > 0 && (
