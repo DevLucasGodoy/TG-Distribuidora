@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0] — 2026-12-19
+
+### Novidades
+
+- Página própria para cada unidade: Dourados, Campo Grande, Ponta Porã e Três Lagoas, com endereço, telefone, WhatsApp, horário e foto da loja.
+- Os nomes das cidades no rodapé levam para a página da unidade.
+
 ## [2.0.5] — 2026-12-19
 
 ### Ajustes

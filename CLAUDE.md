@@ -146,6 +146,7 @@ filial que o visitante escolher.
   cards de unidade e botão "voltar ao topo". As unidades vêm de `UNITS` em `lib/seo.ts`
   (não duplique endereço/telefone aqui); telefone E.164 é formatado por `formatPhone`.
 - `app/page.tsx` — home; testimonials carousel array lives here.
+- `app/lojas/[cidade]/page.tsx` — página de cada filial (SEO local), gerada de `UNITS` em `lib/seo.ts` (`slug`, `img`, `resumo`). Filial nova = item novo em `UNITS`; página, sitemap e schema saem sozinhos.
 - `old/` — legacy PHP/CodeIgniter site, reference only. Do not edit.
 
 ## Notes

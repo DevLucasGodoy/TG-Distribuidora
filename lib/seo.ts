@@ -34,7 +34,27 @@ export type Unit = {
   lat: number;
   lng: number;
   isHQ?: boolean;
+  /** Segmento da URL da página da unidade: /lojas/<slug>. */
+  slug: string;
+  /** Foto da fachada em public/. */
+  img: string;
+  /** Frase da unidade (a mesma dos cartões de /contato). */
+  resumo: string;
 };
+
+/** Página da unidade. */
+export const urlUnidade = (u: Pick<Unit, 'slug'>) => `/lojas/${u.slug}`;
+
+export const HORARIO_TEXTO = 'Segunda a sexta, 7h30 às 17h30 · Sábado, 7h30 às 11h30';
+
+/** +556730323090 → (67) 3032-3090 · +5567999941447 → (67) 99994-1447 */
+export function formatPhone(e164: string) {
+  const digits = e164.replace(/\D/g, '').replace(/^55/, '');
+  const ddd = digits.slice(0, 2);
+  const rest = digits.slice(2);
+  const split = rest.length > 8 ? 5 : 4;
+  return `(${ddd}) ${rest.slice(0, split)}-${rest.slice(split)}`;
+}
 
 export const UNITS: Unit[] = [
   {
@@ -46,6 +66,9 @@ export const UNITS: Unit[] = [
     lat: -22.2235,
     lng: -54.8064,
     isHQ: true,
+    slug: 'dourados',
+    img: '/lojas/dourados.jpg',
+    resumo: 'Nossa matriz, atendendo todo o cone sul de Mato Grosso do Sul com suporte técnico dedicado.',
   },
   {
     name: 'TG Distribuidora — Campo Grande',
@@ -55,6 +78,9 @@ export const UNITS: Unit[] = [
     whatsapp: '+556730433090',
     lat: -20.4697,
     lng: -54.6201,
+    slug: 'campo-grande',
+    img: '/lojas/campo-grande.jpg',
+    resumo: 'Logística e showroom para a capital de Mato Grosso do Sul.',
   },
   {
     name: 'TG Distribuidora — Ponta Porã',
@@ -64,6 +90,9 @@ export const UNITS: Unit[] = [
     whatsapp: '+5567999963043',
     lat: -22.5361,
     lng: -55.7258,
+    slug: 'ponta-pora',
+    img: '/lojas/ponta-pora.jpg',
+    resumo: 'Distribuição e atendimento regional para a região de fronteira.',
   },
   {
     name: 'TG Distribuidora — Três Lagoas',
@@ -73,6 +102,9 @@ export const UNITS: Unit[] = [
     whatsapp: '+5567999941447',
     lat: -20.8494,
     lng: -51.7042,
+    slug: 'tres-lagoas',
+    img: '/lojas/tres-lagoas.jpg',
+    resumo: 'Atendimento especializado para a região industrial e o leste do estado.',
   },
 ];
 
@@ -169,15 +201,12 @@ export const websiteSchema = {
 
 export const localBusinessSchemas = UNITS.map((u) => ({
   '@type': 'ElectronicsStore',
-  '@id': `${SITE_URL}/contato#${u.city
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\s+/g, '-')}`,
+  '@id': `${SITE_URL}${urlUnidade(u)}#loja`,
   name: u.name,
   parentOrganization: { '@id': `${SITE_URL}/#organization` },
-  url: `${SITE_URL}/contato`,
-  image: `${SITE_URL}/og-image.jpg`,
+  url: `${SITE_URL}${urlUnidade(u)}`,
+  image: `${SITE_URL}${u.img}`,
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${u.lat},${u.lng}`,
   telephone: u.phone,
   email: SITE_EMAIL,
   priceRange: '$$',

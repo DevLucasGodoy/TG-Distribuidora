@@ -14,7 +14,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-import { UNITS, SITE_EMAIL, SITE_PHONE } from "@/lib/seo";
+import { UNITS, SITE_EMAIL, SITE_PHONE, formatPhone, urlUnidade } from "@/lib/seo";
 import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
 
 const WHATSAPP_URL = "https://wa.me/5567992381330";
@@ -70,15 +70,6 @@ const navLinks = [
   { label: "Contato", href: "/contato" },
   { label: "Perguntas Frequentes", href: "/contato#faq" },
 ];
-
-/** +556730323090 → (67) 3032-3090 · +5567999941447 → (67) 99994-1447 */
-function formatPhone(e164: string) {
-  const digits = e164.replace(/\D/g, "").replace(/^55/, "");
-  const ddd = digits.slice(0, 2);
-  const rest = digits.slice(2);
-  const split = rest.length > 8 ? 5 : 4;
-  return `(${ddd}) ${rest.slice(0, split)}-${rest.slice(split)}`;
-}
 
 function whatsappUrl(e164: string, city: string) {
   const texto = `Olá! Vim pelo site e quero falar com a unidade de ${city}.`;
@@ -305,7 +296,9 @@ export default function Footer() {
             <li key={unit.city} className="flex items-center gap-2 pl-4 pr-2 py-2">
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-2 text-sm font-bold text-neutral-800">
-                  {unit.city}
+                  <Link href={urlUnidade(unit)} className="hover:text-primary">
+                    {unit.city}
+                  </Link>
                   {unit.isHQ && (
                     <span className="text-[9px] font-bold uppercase tracking-widest text-primary bg-primary/10 px-1.5 py-0.5 rounded-full">
                       Matriz
@@ -359,7 +352,7 @@ export default function Footer() {
               />
               <div className="flex items-center justify-between gap-2 mb-3">
                 <Link
-                  href="/contato"
+                  href={urlUnidade(unit)}
                   className="text-neutral-800 text-sm font-bold hover:text-primary transition-colors leading-tight"
                 >
                   {unit.city}
