@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
+import { buscarVitrine, hrefProduto, lojaConfigurada } from '@/lib/vitrine';
 
 type Route = {
   path: string;
@@ -17,13 +18,43 @@ const ROUTES: Route[] = [
   { path: '/first-class-dev', priority: 0.3, changeFrequency: 'yearly' },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Mesmo cache da página do produto: o Syncro é consultado no máximo a cada 5 min.
+export const revalidate = 300;
+
+// ponytail: teto de páginas da vitrine no sitemap; sobe se o catálogo passar disso.
+const MAX_PAGINAS = 40;
+
+/** Todas as páginas de produto da vitrine. Syncro fora do ar → lista vazia. */
+async function urlsProdutos(): Promise<string[]> {
+  if (!lojaConfigurada) return [];
+  const urls: string[] = [];
+  let cursor: number | undefined;
+  try {
+    for (let i = 0; i < MAX_PAGINAS; i++) {
+      const r = await buscarVitrine({ cursor, limit: 100 });
+      for (const item of r.itens) urls.push(`${SITE_URL}${hrefProduto(item)}`);
+      if (r.proximoCursor == null) break;
+      cursor = r.proximoCursor;
+    }
+  } catch {
+    // Sem o Syncro, o sitemap sai só com as rotas fixas (e o que já tinha lido).
+  }
+  return urls;
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
 
-  return ROUTES.map((route) => ({
+  const fixas = ROUTES.map((route) => ({
     url: `${SITE_URL}${route.path === '/' ? '' : route.path}`,
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
+  const produtos = (await urlsProdutos()).map((url) => ({
+    url,
+    changeFrequency: 'weekly' as const,
+    priority: 0.6,
+  }));
+  return [...fixas, ...produtos];
 }

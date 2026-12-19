@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     description,
     url: `${SITE_URL}/produtos`,
     type: 'website',
+    images: ['/og-image.jpg'],
   },
 };
 

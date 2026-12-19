@@ -41,17 +41,21 @@ import {
   type Categoria,
   type FormatoPreco,
   type ItemVitrine,
+  type RespostaVitrine,
 } from "@/lib/vitrine";
 
-const POR_PAGINA = 24;
+const POR_PAGINA = 24; // igual em page.tsx
 
-export default function ProdutosPage() {
+/** `inicial`: 1ª página dos mais vendidos, buscada no servidor (page.tsx). */
+export default function ProdutosPage({ inicial }: { inicial: RespostaVitrine | null }) {
   return (
     <div className="min-h-screen bg-surface selection:bg-primary/20">
       <Navbar />
       <main className="pt-20 md:pt-24 pb-24">
-        <Suspense fallback={<GradeCarregando />}>
-          <Catalogo />
+        {/* useSearchParams tira o Catalogo do HTML pré-renderizado; o fallback
+            entrega título e produtos ao Google sem depender do JS. */}
+        <Suspense fallback={<CatalogoEstatico inicial={inicial} />}>
+          <Catalogo inicial={inicial} />
         </Suspense>
       </main>
       <Footer />
@@ -67,7 +71,35 @@ const numero = (v: string | null) => {
   return Number.isInteger(n) && n > 0 ? n : undefined;
 };
 
-function Catalogo() {
+function CatalogoEstatico({ inicial }: { inicial: RespostaVitrine | null }) {
+  return (
+    <>
+      <section className="bg-surface-container-low py-10 md:py-16">
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+          <span className="text-secondary font-bold tracking-[0.2em] uppercase text-xs mb-3 block">
+            Loja TG Distribuidora
+          </span>
+          <h1 className="text-3xl md:text-5xl font-headline font-black tracking-tighter text-on-surface mb-3 md:mb-4">
+            Segurança eletrônica <span className="text-primary">a pronta entrega.</span>
+          </h1>
+        </div>
+      </section>
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10">
+        {inicial?.itens.length ? (
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+            {inicial.itens.map((item, i) => (
+              <ProdutoCard key={item.codProd} item={item} formato={inicial.formatoPreco} prioridade={i < 4} />
+            ))}
+          </div>
+        ) : (
+          <GradeCarregando />
+        )}
+      </div>
+    </>
+  );
+}
+
+function Catalogo({ inicial }: { inicial: RespostaVitrine | null }) {
   const router = useRouter();
   const params = useSearchParams();
   const q = (params.get("q") ?? "").trim();
@@ -79,10 +111,15 @@ function Catalogo() {
   const destaque = inicio ? ("mais_vendidos" as const) : undefined;
 
   const [categorias, setCategorias] = React.useState<Categoria[]>([]);
-  const [itens, setItens] = React.useState<ItemVitrine[]>([]);
-  const [formato, setFormato] = React.useState<FormatoPreco>("um");
-  const [cursor, setCursor] = React.useState<number | null>(null);
-  const [estado, setEstado] = React.useState<"carregando" | "pronto" | "mais" | "erro">("carregando");
+  // Abriu sem filtro e o servidor já trouxe a 1ª página: começa com ela.
+  const semente = inicio ? inicial : null;
+  const pularBusca = React.useRef(Boolean(semente));
+  const [itens, setItens] = React.useState<ItemVitrine[]>(semente?.itens ?? []);
+  const [formato, setFormato] = React.useState<FormatoPreco>(semente?.formatoPreco ?? "um");
+  const [cursor, setCursor] = React.useState<number | null>(semente?.proximoCursor ?? null);
+  const [estado, setEstado] = React.useState<"carregando" | "pronto" | "mais" | "erro">(
+    semente ? "pronto" : "carregando",
+  );
   const [erro, setErro] = React.useState<string | null>(null);
   const [menuAberto, setMenuAberto] = React.useState(false);
   const [filtroCat, setFiltroCat] = React.useState("");
@@ -99,6 +136,10 @@ function Catalogo() {
     if (!lojaConfigurada) {
       setEstado("erro");
       setErro("O catálogo está indisponível no momento.");
+      return;
+    }
+    if (pularBusca.current) {
+      pularBusca.current = false;
       return;
     }
     let vivo = true;

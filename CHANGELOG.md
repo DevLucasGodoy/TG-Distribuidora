@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.3] — 2026-12-19
+
+### Ajustes
+
+- Catálogo: título e mais vendidos já chegam na página, visíveis ao Google antes do JavaScript.
+- Sitemap passa a listar todas as páginas de produto.
+- Imagem de compartilhamento (WhatsApp, redes) em todas as páginas.
+- Página de contato entrega menu e rodapé no HTML.
+- Foto principal da home aparece mais rápido.
+
 ## [2.0.2] — 2026-12-19
 
 ### Ajustes

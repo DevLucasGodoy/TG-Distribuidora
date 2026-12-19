@@ -213,9 +213,10 @@ export default function HomePage() {
             </Stagger>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              // Sem fade: a foto é o LCP e opacity 0 segurava a pintura até a hidratação.
+              initial={{ y: 24 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6 relative h-[300px] sm:h-[380px] md:h-[440px] lg:h-[600px] w-full max-w-3xl mx-auto lg:max-w-none"
             >
               {/* Empilhado: foto na largura toda, cartão sobreposto no pé.

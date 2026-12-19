@@ -20,8 +20,8 @@ import {
 // pré-renderizado para o Google e os bots de IA lerem sem executar JS.
 import FaqSection from '@/components/FaqSection';
 import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
-const Navbar = dynamic(() => import('@/components/Navbar'), { ssr: false });
-const Footer = dynamic(() => import('@/components/Footer'), { ssr: false });
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 const InteractiveMap = dynamic(() => import('@/components/InteractiveMap'), {
   ssr: false,
   loading: () => <div className="h-[320px] sm:h-[420px] md:h-[500px] w-full bg-neutral-100 animate-pulse rounded-2xl flex items-center justify-center font-bold text-neutral-400">Carregando Mapa...</div>
