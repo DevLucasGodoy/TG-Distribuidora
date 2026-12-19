@@ -64,7 +64,7 @@ export const PARCEIROS: Parceiro[] = [
   {
     name: "MPT Cabos",
     category: "Cabos e Redes",
-    desc: "Cabos coaxiais, cabos CFTV e cabos de rede de alta qualidade.",
+    desc: "Cabos coaxiais, cabos para CFTV e cabos de rede.",
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSncYz5grHLKqk1YmA1860ZY4pFj1gbkto7jA&s",
     escala: 1.6,
   },
@@ -174,3 +174,14 @@ export async function produtosDaMarca(nome: string) {
     return null;
   }
 }
+
+/** Parceiro cadastrado com este nome de marca (o Syncro escreve como quiser). */
+export const parceiroDe = (nome?: string | null) =>
+  nome ? PARCEIROS.find((p) => slugMarca(p.name) === slugMarca(nome)) : undefined;
+
+/** Schema Brand com @id estável: o mesmo nó em /marcas, /marcas/<x> e no produto. */
+export const brandSchema = (nome: string, siteUrl: string) => ({
+  "@type": "Brand",
+  "@id": `${siteUrl}${urlMarca(nome)}#marca`,
+  name: nome,
+});

@@ -13,6 +13,7 @@ import FotoProduto from "@/components/loja/FotoProduto";
 import Link from "next/link";
 import { m, AnimatePresence } from "motion/react";
 import { X, Minus, Plus, Trash2, MessageCircle, ClipboardList, Loader2 } from "lucide-react";
+import { SITE_PHONE, formatPhone } from "@/lib/seo";
 import {
   ErroLoja,
   buscarFiliaisAtendimento,
@@ -354,8 +355,8 @@ function PainelLista() {
                   ) : filiais.length === 0 ? (
                     <p className="text-sm text-on-surface-variant">
                       O atendimento pelo WhatsApp está indisponível agora. Ligue para{" "}
-                      <a href="tel:+556730323090" className="font-bold text-primary">
-                        67 3032-3090
+                      <a href={`tel:${SITE_PHONE}`} className="font-bold text-primary">
+                        {formatPhone(SITE_PHONE)}
                       </a>
                       .
                     </p>

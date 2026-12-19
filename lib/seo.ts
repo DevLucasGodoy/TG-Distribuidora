@@ -49,7 +49,9 @@ export type Unit = {
 /** Página da unidade. */
 export const urlUnidade = (u: Pick<Unit, 'slug'>) => `/lojas/${u.slug}`;
 
-export const HORARIO_TEXTO = 'Segunda a sexta, 7h30 às 17h30 · Sábado, 7h30 às 11h30';
+/** Horário em linhas (rodapé, contato). Mudou? Mude também OPENING_HOURS. */
+export const HORARIO_LINHAS = ['Segunda a sexta, 7h30 às 17h30', 'Sábado, 7h30 às 11h30'];
+export const HORARIO_TEXTO = HORARIO_LINHAS.join(' · ');
 
 /** +556730323090 → (67) 3032-3090 · +5567999941447 → (67) 99994-1447 */
 export function formatPhone(e164: string) {
@@ -74,7 +76,7 @@ export const UNITS: Unit[] = [
     isHQ: true,
     slug: 'dourados',
     img: '/lojas/dourados.jpg',
-    resumo: 'Nossa matriz, atendendo todo o cone sul de Mato Grosso do Sul com suporte técnico dedicado.',
+    resumo: 'Nossa matriz atende o cone sul de Mato Grosso do Sul com suporte técnico.',
   },
   {
     name: 'TG Distribuidora — Campo Grande',
@@ -185,10 +187,12 @@ export const organizationSchema = {
     '@type': 'ContactPoint',
     telephone: u.phone,
     contactType: 'sales',
-    areaServed: 'BR',
+    areaServed: 'BR-MS',
     availableLanguage: ['Portuguese'],
     name: u.name,
   })),
+  // Volta das LocalBusiness (que já têm parentOrganization).
+  department: UNITS.map((u) => ({ '@id': `${SITE_URL}${urlUnidade(u)}#loja` })),
 };
 
 export const websiteSchema = {
@@ -199,14 +203,7 @@ export const websiteSchema = {
   description: SITE_DESCRIPTION,
   inLanguage: 'pt-BR',
   publisher: { '@id': `${SITE_URL}/#organization` },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/produtos?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
+  // Sem SearchAction: o Google desligou a caixa de busca nos resultados (2024).
 };
 
 export const localBusinessSchemas = UNITS.map((u) => ({
@@ -335,9 +332,13 @@ export const faqPageSchema = {
   })),
 };
 
-/** Link wa.me com mensagem pronta. */
-export const linkWhatsApp = (e164: string, texto: string) =>
-  `https://wa.me/${e164.replace(/\D/g, '')}?text=${encodeURIComponent(texto)}`;
+/**
+ * Link wa.me com mensagem pronta. `origem` vai no fim entre colchetes
+ * ("[guia-dvr-ou-nvr]"): o vendedor vê de que página o cliente veio, sem
+ * ferramenta de analytics.
+ */
+export const linkWhatsApp = (e164: string, texto: string, origem?: string) =>
+  `https://wa.me/${e164.replace(/\D/g, '')}?text=${encodeURIComponent(origem ? `${texto} [${origem}]` : texto)}`;
 
 /** Endereço da unidade no Google Maps. */
 export const mapsUnidade = (u: Unit) =>

@@ -15,6 +15,8 @@ export type Guia = {
   secoes: Secao[];
   /** Termo para a busca do catálogo no fim do guia. */
   busca: string;
+  /** Pedaço do nome do departamento no Syncro ("cftv", "alarme"): liga guia e categoria. */
+  categoria: string;
   /** Marcas de lib/marcas.ts ligadas ao assunto. */
   marcas: string[];
 };
@@ -22,6 +24,7 @@ export type Guia = {
 export const GUIAS: Guia[] = [
   {
     slug: "dvr-ou-nvr",
+    categoria: "cftv",
     titulo: "DVR ou NVR: qual gravador escolher para cada obra",
     resumo:
       "Diferença entre DVR e NVR, quando cada um compensa e o que conferir antes de fechar o orçamento de CFTV.",
@@ -73,6 +76,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "kit-cftv-hd-por-camera",
+    categoria: "cftv",
     titulo: "Kit CFTV: quanto de HD por câmera e por quantos dias",
     resumo:
       "Conta simples para dimensionar o HD do gravador pelo número de câmeras, taxa de bits e dias de gravação.",
@@ -108,6 +112,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "camera-analogica-ou-ip",
+    categoria: "cftv",
     titulo: "Câmera analógica HD ou IP: o custo total para o instalador",
     resumo:
       "Comparação de cabo, energia, mão de obra e recursos entre câmeras analógicas HD e câmeras IP.",
@@ -151,6 +156,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "fonte-cabo-e-poe",
+    categoria: "fonte",
     titulo: "Como dimensionar fonte, cabo e PoE no CFTV",
     resumo:
       "Quanto de fonte usar, como evitar queda de tensão no cabo e quando o switch PoE dá conta das câmeras.",
@@ -191,6 +197,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "alarme-com-fio-ou-sem-fio",
+    categoria: "alarme",
     titulo: "Central de alarme: com fio, sem fio ou híbrida",
     resumo:
       "Vantagens de cada tipo de central e sensor de alarme, e o que pensar quando o cliente quer monitoramento.",
@@ -233,3 +240,16 @@ export const GUIAS: Guia[] = [
 ];
 
 export const urlGuia = (g: Pick<Guia, "slug">) => `/guias/${g.slug}`;
+
+const normal = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** O guia fala desta categoria? (nome do departamento contém o termo do guia) */
+export const guiaDaCategoria = (g: Guia, nomeCategoria: string) => normal(nomeCategoria).includes(g.categoria);
+
+/** Guias ligados a um produto/categoria/marca, pelo nome e pela marca. */
+export function guiasRelacionados({ texto = "", marca }: { texto?: string; marca?: string | null }) {
+  const t = normal(texto);
+  return GUIAS.filter(
+    (g) => (t && (t.includes(g.categoria) || t.includes(normal(g.busca)))) || (marca && g.marcas.some((m) => normal(m) === normal(marca))),
+  );
+}

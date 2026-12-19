@@ -8,6 +8,7 @@ import Link from "next/link";
 import { ScrollProgress } from "@/components/Motion";
 import { BotaoLista } from "@/components/loja/ListaOrcamento";
 import { useFocoPreso } from "@/components/useFocoPreso";
+import { SITE_PHONE } from "@/lib/seo";
 
 /**
  * Barra do topo no desenho do header-2 (@efferd, 21st.dev): faixa reta no
@@ -15,13 +16,15 @@ import { useFocoPreso } from "@/components/useFocoPreso";
  * borda, sombra e vidro. No celular o menu é a tela inteira abaixo da barra,
  * com os links em cima e as ações no pé, e o ícone ☰ que gira para ✕.
  */
-const TELEFONE = "tel:+556730323090";
+const TELEFONE = `tel:${SITE_PHONE}`;
 
 const navItems = [
   { label: "Início", href: "/" },
   { label: "Sobre Nós", href: "/sobre" },
-  { label: "Marcas Parceiras", href: "/marcas" },
+  { label: "Marcas", href: "/marcas" },
   { label: "Produtos", href: "/produtos" },
+  { label: "Lojas", href: "/lojas" },
+  { label: "Guias", href: "/guias" },
 ];
 
 function useRolou(limite: number) {

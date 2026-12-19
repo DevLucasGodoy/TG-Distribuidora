@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProdutoDetalhe from "@/components/loja/ProdutoDetalhe";
+import Link from "next/link";
 import { SITE_URL, breadcrumbSchema, jsonLdGraph } from "@/lib/seo";
+import { brandSchema, parceiroDe } from "@/lib/marcas";
+import { guiasRelacionados, urlGuia } from "@/lib/guias";
 import {
   buscarProduto,
   buscarVitrine,
@@ -12,6 +15,7 @@ import {
   codDoSegmento,
   hrefProduto,
   lojaConfigurada,
+  hrefCategoria,
   tituloProduto,
 } from "@/lib/vitrine";
 
@@ -85,6 +89,10 @@ export default async function ProdutoPage({ params }: Props) {
   const { produto, formatoPreco } = dados;
   const nome = tituloProduto(produto.descricao);
   const similares = await relacionados(produto);
+  const guias = guiasRelacionados({
+    texto: `${produto.descricao} ${produto.categoria?.departamento ?? ""}`,
+    marca: produto.marca,
+  }).slice(0, 3);
 
   // Product sem `offers` quando o preço está desligado no Syncro: o schema não
   // pode prometer um número que a tela não mostra.
@@ -94,7 +102,10 @@ export default async function ProdutoPage({ params }: Props) {
     name: nome,
     description: `${nome}${produto.marca ? ` ${produto.marca}` : ""} — código ${produto.codProd}. Segurança eletrônica com pronta entrega em Mato Grosso do Sul.`,
     sku: String(produto.codProd),
-    ...(produto.marca ? { brand: { "@type": "Brand", name: produto.marca } } : {}),
+    ...(produto.marca
+      ? { brand: parceiroDe(produto.marca) ? brandSchema(parceiroDe(produto.marca)!.name, SITE_URL) : { "@type": "Brand", name: produto.marca } }
+      : {}),
+    mainEntityOfPage: `${SITE_URL}${hrefProduto(produto)}`,
     ...(produto.imagens.length ? { image: produto.imagens } : {}),
     ...(produto.precoAvista != null
       ? {
@@ -129,6 +140,12 @@ export default async function ProdutoPage({ params }: Props) {
             produtoSchema,
             breadcrumbSchema([
               { name: "Produtos", path: "/produtos" },
+              ...(produto.categoria?.depto != null && produto.categoria.departamento
+                ? [{
+                    name: tituloProduto(produto.categoria.departamento),
+                    path: hrefCategoria({ codigo: produto.categoria.depto, nome: produto.categoria.departamento }),
+                  }]
+                : []),
               { name: nome, path: hrefProduto(produto) },
             ]),
           ]),
@@ -137,6 +154,18 @@ export default async function ProdutoPage({ params }: Props) {
       <Navbar />
       <main id="conteudo" className="pt-20 md:pt-24 pb-24">
         <ProdutoDetalhe produto={produto} formato={formatoPreco} relacionados={similares} />
+        {guias.length > 0 && (
+          <nav aria-label="Guias relacionados" className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-10">
+            <h2 className="text-xl font-headline font-bold text-on-surface mb-3">Guias para instaladores</h2>
+            <ul className="space-y-2">
+              {guias.map((g) => (
+                <li key={g.slug}>
+                  <Link href={urlGuia(g)} className="text-primary underline">{g.titulo}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </main>
       <Footer />
     </div>

@@ -15,7 +15,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Reveal, Stagger, StaggerItem, Parallax } from "@/components/Motion";
-import { PARCEIROS, urlMarca } from "@/lib/marcas";
+import { PARCEIROS, brandSchema, parceiroDe, urlMarca } from "@/lib/marcas";
 import { BRANDS, SITE_URL, breadcrumbSchema, jsonLdGraph } from "@/lib/seo";
 
 const brandsSchema = {
@@ -26,7 +26,9 @@ const brandsSchema = {
   itemListElement: BRANDS.map((brand, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    item: { '@type': 'Brand', name: brand },
+    item: parceiroDe(brand)
+      ? { ...brandSchema(parceiroDe(brand)!.name, SITE_URL), url: `${SITE_URL}${urlMarca(parceiroDe(brand)!.name)}` }
+      : { '@type': 'Brand', name: brand },
   })),
 };
 
@@ -81,10 +83,9 @@ export default function MarcasPage() {
                 <span className="text-primary">eletrônica no atacado.</span>
               </h1>
               <p className="text-base sm:text-lg text-on-surface-variant max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Nossa rede de parceiros é composta pelos líderes globais em
-                tecnologia de monitoramento, controle de acesso e redes.
-                Garantimos procedência e suporte técnico especializado para cada
-                solução.
+                Marcas que a TG revende com nota fiscal e garantia do fabricante:
+                CFTV, alarmes, controle de acesso, portões, cabos e energia, com
+                suporte técnico para quem instala.
               </p>
             </m.div>
             <m.div

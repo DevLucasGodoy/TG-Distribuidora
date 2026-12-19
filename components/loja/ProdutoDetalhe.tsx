@@ -29,8 +29,10 @@ import {
   type FormatoPreco,
   type ItemVitrine,
   type ProdutoDetalhe as Produto,
+  hrefCategoria,
 } from "@/lib/vitrine";
 import { Quantidade, useListaOrcamento } from "@/components/loja/ListaOrcamento";
+import { parceiroDe, urlMarca } from "@/lib/marcas";
 import { Preco, SeloDisponibilidade } from "@/components/loja/ProdutoCard";
 
 const nomeCategoria = (s: string | null) => (s ? tituloProduto(s) : null);
@@ -82,11 +84,15 @@ export default function ProdutoDetalhe({
       ? `/produtos?depto=${cat.depto}${cat.secao != null ? `&secao=${cat.secao}` : ""}`
       : "/produtos";
   const etiquetas = [
-    produto.marca && { rotulo: produto.marca, icone: Tag },
+    produto.marca && {
+      rotulo: produto.marca,
+      icone: Tag,
+      href: parceiroDe(produto.marca) ? urlMarca(parceiroDe(produto.marca)!.name) : undefined,
+    },
     { rotulo: `Cód. ${produto.codProd}`, icone: Hash },
     produto.embalagem && { rotulo: `Embalagem ${produto.embalagem}`, icone: Package },
     (secao || departamento) && { rotulo: (secao || departamento) as string, icone: Layers },
-  ].filter(Boolean) as { rotulo: string; icone: React.ElementType }[];
+  ].filter(Boolean) as { rotulo: string; icone: React.ElementType; href?: string }[];
 
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-4 md:pt-6">
@@ -102,7 +108,7 @@ export default function ProdutoDetalhe({
             {departamento && cat?.depto != null && (
               <>
                 <ChevronRight className="h-4 w-4 mx-1 text-neutral-300" />
-                <Link href={`/produtos?depto=${cat.depto}`} className="hover:text-primary transition-colors">
+                <Link href={hrefCategoria({ codigo: cat.depto, nome: cat.departamento ?? departamento })} className="hover:text-primary transition-colors">
                   {departamento}
                 </Link>
               </>
@@ -193,15 +199,26 @@ export default function ProdutoDetalhe({
             </div>
 
             <div className="flex flex-wrap gap-2 mb-6">
-              {etiquetas.map((t) => (
-                <span
-                  key={t.rotulo}
-                  className="inline-flex items-center gap-2 rounded-full bg-neutral-100 text-on-surface text-sm py-1 px-3"
-                >
-                  <t.icone className="h-4 w-4 text-on-surface-variant" />
-                  {t.rotulo}
-                </span>
-              ))}
+              {etiquetas.map((t) =>
+                t.href ? (
+                  <Link
+                    key={t.rotulo}
+                    href={t.href}
+                    className="inline-flex items-center gap-2 rounded-full bg-neutral-100 text-on-surface text-sm py-1 px-3 hover:text-primary hover:bg-neutral-200"
+                  >
+                    <t.icone className="h-4 w-4 text-on-surface-variant" />
+                    {t.rotulo}
+                  </Link>
+                ) : (
+                  <span
+                    key={t.rotulo}
+                    className="inline-flex items-center gap-2 rounded-full bg-neutral-100 text-on-surface text-sm py-1 px-3"
+                  >
+                    <t.icone className="h-4 w-4 text-on-surface-variant" />
+                    {t.rotulo}
+                  </span>
+                ),
+              )}
             </div>
 
             <p className="text-on-surface-variant leading-relaxed">

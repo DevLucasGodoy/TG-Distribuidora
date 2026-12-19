@@ -49,16 +49,16 @@ export default function SobrePage() {
           <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
             <Stagger className="max-w-2xl text-center md:text-left" step={0.12}>
               <StaggerItem>
-                <span className="inline-block text-secondary font-label tracking-[0.2em] mb-4 font-bold text-sm uppercase">Arquitetos da Segurança</span>
+                <span className="inline-block text-secondary font-label tracking-[0.2em] mb-4 font-bold text-sm uppercase">Quem somos</span>
               </StaggerItem>
               <StaggerItem>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-headline font-extrabold text-on-surface tracking-tighter leading-[1.1] mb-6">
-                  Pioneirismo e <span className="text-primary">Excelência</span> no Atacado de Tecnologia em Segurança.
+                  Atacado de <span className="text-primary">segurança eletrônica</span> para instaladores e revendas em MS.
                 </h1>
               </StaggerItem>
               <StaggerItem>
                 <p className="text-base sm:text-lg md:text-xl text-on-surface-variant leading-relaxed border-l-4 border-primary pl-6 mx-auto md:mx-0 text-left max-w-xl">
-                  Unindo tecnologia de classe mundial às demandas regionais com uma equipe de mais de 150 profissionais especializados.
+                  Estoque e vendedor próprio em quatro cidades, com as marcas que o instalador usa no dia a dia.
                 </p>
               </StaggerItem>
             </Stagger>
@@ -72,7 +72,7 @@ export default function SobrePage() {
               {[
                 { val: '150+', label: 'Profissionais dedicados impulsionando nossas operações diariamente.', icon: Users, color: 'text-secondary', border: 'border-secondary' },
                 { val: '4+ Unidades', label: 'Escritórios estrategicamente localizados em Dourados, Campo Grande, Ponta Porã e Três Lagoas.', icon: Building2, color: 'text-primary', border: 'border-primary' },
-                { val: '20+ Anos', label: 'Duas décadas de confiabilidade inigualável no setor de distribuição.', icon: ShieldCheck, color: 'text-tertiary', border: 'border-tertiary' }
+                { val: '20+ Anos', label: 'Duas décadas no atacado de segurança eletrônica.', icon: ShieldCheck, color: 'text-tertiary', border: 'border-tertiary' }
               ].map((stat, i) => (
                 <StaggerItem
                   key={i}
@@ -112,11 +112,11 @@ export default function SobrePage() {
               ></div>
             </Parallax>
             <Reveal className="w-full md:w-1/2" direction="left" distance={40}>
-              <h2 className="text-4xl font-headline font-extrabold text-on-surface mb-8 tracking-tight">Legado de Confiança</h2>
+              <h2 className="text-4xl font-headline font-extrabold text-on-surface mb-8 tracking-tight">Nossa história</h2>
               <div className="space-y-6 text-lg text-on-surface-variant leading-relaxed">
-                <p>Fundada nos princípios de integridade e precisão técnica, a TG Distribuidora evoluiu de um fornecedor local para uma potência regional no atacado de tecnologia de segurança.</p>
-                <p>Nossa jornada é definida por um foco implacável no setor B2B, garantindo que integradores de segurança e empresas tenham acesso contínuo às soluções de proteção mais avançadas do mundo.</p>
-                <p className="font-semibold text-primary">Não distribuímos apenas equipamentos; entregamos a infraestrutura para um amanhã mais seguro.</p>
+                <p>A TG Distribuidora tem matriz em Dourados e atende Mato Grosso do Sul a partir de quatro unidades: Dourados, Campo Grande, Ponta Porã e Três Lagoas.</p>
+                <p>Vendemos para quem instala e revende: integradores, técnicos e lojas de segurança, além de empresas que compram para a própria estrutura.</p>
+                <p className="font-semibold text-primary">Pronta entrega nas quatro unidades e orçamento pelo WhatsApp com o vendedor da sua cidade.</p>
               </div>
             </Reveal>
           </div>
@@ -127,7 +127,7 @@ export default function SobrePage() {
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <Reveal className="max-w-xl mb-10 md:mb-16">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-headline font-extrabold text-on-surface mb-4">Nossos Valores</h2>
-              <p className="text-base sm:text-lg md:text-xl text-on-surface-variant">Os pilares arquitetônicos que sustentam cada transação e relacionamento na TG Distribuidora.</p>
+              <p className="text-base sm:text-lg md:text-xl text-on-surface-variant">O que o cliente encontra em qualquer unidade da TG.</p>
             </Reveal>
             <Stagger className="grid grid-cols-1 md:grid-cols-12 gap-6" step={0.12}>
               <StaggerItem className="md:col-span-8 group relative overflow-hidden rounded-2xl h-[460px] md:h-[400px] bg-neutral-950">
@@ -174,7 +174,7 @@ export default function SobrePage() {
                 <div className="absolute bottom-0 left-0 p-6 sm:p-9 md:p-12 md:motion-safe:top-0 md:motion-safe:w-1/2 md:motion-safe:flex md:motion-safe:flex-col md:motion-safe:justify-center">
                   <span className="text-secondary-container font-label tracking-widest text-sm mb-4 block uppercase font-bold">Pilar 01</span>
                   <h3 className="text-4xl font-headline font-bold text-white mb-4">Confiabilidade</h3>
-                  <p className="text-neutral-300 text-lg max-w-lg">Parcerias sólidas construídas sobre 20 anos de consistência e precisão logística.</p>
+                  <p className="text-neutral-300 text-lg max-w-lg">Estoque nas quatro unidades e vendedor próprio em cada cidade.</p>
                 </div>
               </StaggerItem>
               <StaggerItem className="md:col-span-4 group bg-neutral-100 p-7 sm:p-10 md:p-12 rounded-2xl flex flex-col justify-between">
@@ -184,16 +184,16 @@ export default function SobrePage() {
                 <div>
                   <span className="text-tertiary font-label tracking-widest text-sm mb-4 block uppercase font-bold">Pilar 02</span>
                   <h3 className="text-3xl font-headline font-bold text-on-surface mb-4">Tecnologia</h3>
-                  <p className="text-on-surface-variant">Curadoria constante das últimas inovações em vigilância e controle de acesso.</p>
+                  <p className="text-on-surface-variant">Linhas atualizadas de CFTV, alarme e controle de acesso das marcas que revendemos.</p>
                 </div>
               </StaggerItem>
               <StaggerItem className="md:col-span-12 bg-primary p-7 sm:p-10 md:p-12 rounded-2xl flex flex-col md:flex-row items-center gap-8 md:gap-12 text-white relative overflow-hidden">
                 <div className="w-full md:w-1/3">
                   <span className="text-white/60 font-label tracking-widest text-sm mb-4 block uppercase font-bold">Pilar 03</span>
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-headline font-extrabold mb-4">Excelência</h2>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-headline font-extrabold mb-4">Suporte</h2>
                 </div>
                 <div className="w-full md:w-2/3">
-                  <p className="text-xl text-white/80 leading-relaxed italic">&quot;Excelência não é um ato, mas um hábito. Na distribuição de segurança, não há margem para erros. Buscamos a perfeição em cada entrega, cada suporte e cada parceria.&quot;</p>
+                  <p className="text-xl text-white/80 leading-relaxed">Produto com nota fiscal e garantia do fabricante, e ajuda técnica na escolha do equipamento antes da compra.</p>
                 </div>
                 <div
                   aria-hidden="true"

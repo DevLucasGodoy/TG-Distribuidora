@@ -25,6 +25,7 @@ const ROUTES: Route[] = [
   { path: '/contato', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/sobre', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/guias', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/lojas', priority: 0.8, changeFrequency: 'monthly' },
   ...GUIAS.map((g) => ({ path: urlGuia(g), priority: 0.6, changeFrequency: 'monthly' as const })),
   { path: '/first-class-dev', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/privacidade', priority: 0.2, changeFrequency: 'yearly' },

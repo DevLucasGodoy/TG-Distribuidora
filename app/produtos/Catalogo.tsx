@@ -34,7 +34,7 @@ import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
 import ProdutoCard from "@/components/loja/ProdutoCard";
 import { useListaOrcamento } from "@/components/loja/ListaOrcamento";
-import { UNITS, linkWhatsApp } from "@/lib/seo";
+import WhatsAppFiliais from "@/components/WhatsAppFiliais";
 import {
   buscarCategorias,
   buscarVitrine,
@@ -588,15 +588,14 @@ function Aviso({ titulo, texto, busca }: { titulo: string; texto?: string; busca
       {texto && <p className="mt-2 text-on-surface-variant">{texto}</p>}
       {busca ? (
         // Busca sem resultado: o vendedor recebe o que a pessoa procurou.
-        <a
-          href={linkWhatsApp(UNITS[0].whatsapp, `Olá! Vim pelo site e procuro: ${busca}`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold text-sm"
-        >
-          <MessageCircle className="w-4 h-4" />
-          Perguntar no WhatsApp
-        </a>
+        <div className="mt-6 inline-block">
+          <WhatsAppFiliais
+            texto={`Olá! Vim pelo site e procuro: ${busca}`}
+            origem="busca"
+            rotulo="Perguntar no WhatsApp"
+            className="px-6 py-3 rounded-lg bg-primary text-white font-bold text-sm"
+          />
+        </div>
       ) : (
         <Link
           href="/contato"

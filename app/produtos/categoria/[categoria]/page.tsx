@@ -10,6 +10,7 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProdutoCard from "@/components/loja/ProdutoCard";
+import { GUIAS, guiaDaCategoria, urlGuia } from "@/lib/guias";
 import { SITE_URL, UNITS, breadcrumbSchema, jsonLdGraph, urlUnidade } from "@/lib/seo";
 import {
   MIN_PRODUTOS_CATEGORIA,
@@ -67,6 +68,7 @@ export default async function CategoriaPage({ params }: Props) {
 
   const nome = tituloProduto(cat.nome);
   const itens = vitrine?.itens ?? [];
+  const guias = GUIAS.filter((g) => guiaDaCategoria(g, cat.nome));
 
   return (
     <div className="min-h-screen bg-surface selection:bg-primary/20">
@@ -163,6 +165,18 @@ export default async function CategoriaPage({ params }: Props) {
               </Link>
             </div>
           )}
+          {guias.length > 0 && (
+              <nav aria-label="Guias relacionados" className="mt-14">
+                <h2 className="text-2xl font-headline font-bold text-on-surface mb-4">Guias para instaladores</h2>
+                <ul className="space-y-2">
+                  {guias.map((g) => (
+                    <li key={g.slug}>
+                      <Link href={urlGuia(g)} className="text-primary underline">{g.titulo}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
         </section>
       </main>
       <Footer />

@@ -18,6 +18,7 @@ import {
   breadcrumbSchema,
   formatPhone,
   jsonLdGraph,
+  linkWhatsApp,
   localBusinessSchemas,
   urlUnidade,
 } from "@/lib/seo";
@@ -63,10 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const whatsapp = (e164: string, city: string) =>
-  `https://wa.me/${e164.replace(/\D/g, "")}?text=${encodeURIComponent(
-    `Olá! Vim pelo site e quero falar com a unidade de ${city}.`,
-  )}`;
+const whatsapp = (e164: string, city: string, slug: string) =>
+  linkWhatsApp(e164, `Olá! Vim pelo site e quero falar com a unidade de ${city}.`, `loja-${slug}`);
 
 export default async function LojaPage({ params }: Props) {
   const u = await unidadeDe(params);
@@ -86,7 +85,7 @@ export default async function LojaPage({ params }: Props) {
           __html: jsonLdGraph([
             localBusinessSchemas[i],
             breadcrumbSchema([
-              { name: "Contato", path: "/contato" },
+              { name: "Lojas", path: "/lojas" },
               { name: u.city, path: urlUnidade(u) },
             ]),
           ]),
@@ -99,7 +98,7 @@ export default async function LojaPage({ params }: Props) {
             <div>
               <nav aria-label="Trilha" className="text-xs text-on-surface-variant mb-6">
                 <Link href="/" className="hover:text-primary">Início</Link> ›{" "}
-                <Link href="/contato" className="hover:text-primary">Unidades</Link> ›{" "}
+                <Link href="/lojas" className="hover:text-primary">Lojas</Link> ›{" "}
                 <span className="text-on-surface">{u.city}</span>
               </nav>
               <span className="text-secondary font-bold tracking-[0.2em] uppercase text-xs mb-3 block">
@@ -115,7 +114,7 @@ export default async function LojaPage({ params }: Props) {
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={whatsapp(u.whatsapp, u.city)}
+                  href={whatsapp(u.whatsapp, u.city, u.slug)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-primary text-white font-bold hover:bg-primary/90 transition-colors"
@@ -168,7 +167,7 @@ export default async function LojaPage({ params }: Props) {
               {u.whatsapp !== u.phone && (
                 <p className="text-on-surface-variant">
                   WhatsApp:{" "}
-                  <a href={whatsapp(u.whatsapp, u.city)} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                  <a href={whatsapp(u.whatsapp, u.city, u.slug)} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
                     {formatPhone(u.whatsapp)}
                   </a>
                 </p>

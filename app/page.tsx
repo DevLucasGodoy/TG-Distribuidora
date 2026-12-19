@@ -1,3 +1,4 @@
+import WhatsAppFiliais from "@/components/WhatsAppFiliais";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,7 +40,7 @@ export default function HomePage() {
     phone: formatPhone(u.phone),
     phone2: u.phone2 ? formatPhone(u.phone2) : "",
     whatsapp: formatPhone(u.whatsapp),
-    waUrl: linkWhatsApp(u.whatsapp, "Olá! Vim pelo site da TG."),
+    waUrl: linkWhatsApp(u.whatsapp, `Olá! Vim pelo site e quero falar com a unidade de ${u.city}.`, "home-unidades"),
     hours: HORARIO_TEXTO,
     img: u.img,
   }));
@@ -98,17 +99,12 @@ export default function HomePage() {
                   Montar orçamento
                   <ArrowRight className="w-5 h-5" />
                 </Link>
-                {/* Instalador prefere WhatsApp a formulário: o secundário vai direto
-                    para o vendedor da matriz. */}
-                <a
-                  href={linkWhatsApp(UNITS[0].whatsapp, "Olá! Vim pelo site da TG e quero um orçamento.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover-lift px-8 py-4 border border-outline-variant text-primary rounded-lg font-bold text-lg hover:bg-surface-container-low hover:border-primary transition-colors flex items-center justify-center gap-2"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  Falar no WhatsApp
-                </a>
+                {/* Instalador prefere WhatsApp a formulário; escolhe a filial antes. */}
+                <WhatsAppFiliais
+                  texto="Olá! Vim pelo site da TG e quero um orçamento."
+                  origem="home"
+                  className="hover-lift w-full px-8 py-4 border border-outline-variant text-primary rounded-lg font-bold text-lg hover:bg-surface-container-low hover:border-primary transition-colors"
+                />
               </StaggerItem>
             </Stagger>
 

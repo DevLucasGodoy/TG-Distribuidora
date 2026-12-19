@@ -20,7 +20,7 @@ import {
 // pré-renderizado para o Google e os bots de IA lerem sem executar JS.
 import FaqSection from '@/components/FaqSection';
 import Link from 'next/link';
-import { SITE_URL, SITE_EMAIL, UNITS, formatPhone, linkWhatsApp, mapsUnidade } from '@/lib/seo';
+import { SITE_URL, SITE_EMAIL, SITE_PHONE, HORARIO_LINHAS, UNITS, formatPhone, linkWhatsApp, mapsUnidade } from '@/lib/seo';
 import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -86,7 +86,7 @@ export default function ContatoPage() {
     phone: formatPhone(u.phone),
     phone2: u.phone2 ? formatPhone(u.phone2) : '',
     whatsapp: formatPhone(u.whatsapp),
-    waUrl: linkWhatsApp(u.whatsapp, 'Olá! Vim pelo site da TG.'),
+    waUrl: linkWhatsApp(u.whatsapp, `Olá! Vim pelo site e quero falar com a unidade de ${u.city}.`, 'contato'),
     desc: u.resumo,
     img: u.img,
   }));
@@ -112,7 +112,7 @@ export default function ContatoPage() {
             </StaggerItem>
             <StaggerItem>
               <p className="text-base sm:text-lg md:text-xl text-on-surface-variant max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Conectando tecnologia de segurança premium com instaladores especializados em todo o Centro-Sul do Brasil. Fale com nossos guardiões arquitetônicos hoje mesmo.
+                Fale com o vendedor da sua unidade: Dourados, Campo Grande, Ponta Porã ou Três Lagoas. Atendemos instaladores, revendas e empresas em Mato Grosso do Sul.
               </p>
             </StaggerItem>
           </Stagger>
@@ -123,8 +123,8 @@ export default function ContatoPage() {
               className="bg-neutral-100 p-6 md:p-8 rounded-xl w-full max-w-sm text-center lg:text-right"
             >
               <p className="text-sm font-label text-on-surface-variant uppercase tracking-widest mb-2 font-bold">Linha Principal</p>
-              <a className="text-2xl md:text-3xl font-headline font-extrabold text-primary hover:text-primary-container transition-colors" href="tel:6730323090">
-                67 3032-3090
+              <a className="text-2xl md:text-3xl font-headline font-extrabold text-primary hover:text-primary-container transition-colors" href={`tel:${SITE_PHONE}`}>
+                {formatPhone(SITE_PHONE)}
               </a>
             </m.div>
           </Reveal>
@@ -208,7 +208,7 @@ export default function ContatoPage() {
         {/* Interactive Map Section */}
         <section className="px-5 sm:px-6 lg:px-8 pb-14 md:pb-24 max-w-7xl mx-auto">
           <Reveal className="text-center mb-12">
-            <h2 className="text-3xl font-headline font-black tracking-tighter mb-4">Mapeamento da Rede</h2>
+            <h2 className="text-3xl font-headline font-black tracking-tighter mb-4">Nossas unidades no mapa</h2>
             <p className="text-on-surface-variant max-w-2xl mx-auto">
               Visualização geográfica das nossas unidades estratégicas no Mato Grosso do Sul.
             </p>
@@ -224,7 +224,7 @@ export default function ContatoPage() {
           <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-tertiary/5 rounded-full blur-3xl"></div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 relative z-10">
             <Reveal className="lg:col-span-5" direction="right" distance={40}>
-              <h2 className="text-4xl font-headline font-extrabold mb-6 tracking-tight">Mensagem Direta</h2>
+              <h2 className="text-4xl font-headline font-extrabold mb-6 tracking-tight">Envie sua mensagem</h2>
               <p className="text-on-surface-variant leading-relaxed mb-12">
                 Se você procura suporte técnico ou deseja tornar-se um instalador parceiro, nossa equipe está pronta para responder em até 24 horas úteis.
               </p>
@@ -245,8 +245,9 @@ export default function ContatoPage() {
                   <div>
                     <p className="text-xs font-label uppercase tracking-widest text-on-surface-variant mb-1 font-bold">Horário de Suporte</p>
                     <div className="space-y-1">
-                      <p className="font-headline font-bold text-lg">Seg - Sex, 07:30 às 17:30</p>
-                      <p className="font-headline font-bold text-lg">Sáb, 07:30 às 11:30</p>
+                      {HORARIO_LINHAS.map((h) => (
+                        <p key={h} className="font-headline font-bold text-lg">{h}</p>
+                      ))}
                     </div>
                   </div>
                 </div>

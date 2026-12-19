@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.6.0] — 2026-12-19
+
+### Novidades
+
+- Página /lojas com as quatro unidades; "Lojas" e "Guias" no menu.
+- Botões de WhatsApp (home, guias, busca sem resultado, rodapé) pedem a unidade antes de abrir a conversa. Novo botão flutuante de WhatsApp.
+- A mensagem do WhatsApp diz de que página o cliente veio (ex.: [home], [guia-dvr-ou-nvr]).
+
+### Ajustes
+
+- Página do produto: trilha leva à página da categoria, marca com link e guias relacionados.
+- Guias levam à página da categoria; categorias e marcas listam os guias do assunto.
+- Dados para o Google: empresa ligada às filiais, marcas com identificador único, atendimento em MS.
+- Horário e telefones vêm de uma única fonte em todo o site.
+- Textos de Sobre, Contato e Marcas reescritos em linguagem direta.
+
 ## [2.5.0] — 2026-12-19
 
 ### Novidades

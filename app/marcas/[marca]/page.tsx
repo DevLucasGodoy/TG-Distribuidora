@@ -10,8 +10,9 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProdutoCard from "@/components/loja/ProdutoCard";
-import { PARCEIROS, produtosDaMarca, slugMarca, urlMarca } from "@/lib/marcas";
-import { SITE_URL, UNITS, breadcrumbSchema, jsonLdGraph, urlUnidade } from "@/lib/seo";
+import { PARCEIROS, brandSchema, produtosDaMarca, slugMarca, urlMarca } from "@/lib/marcas";
+import { guiasRelacionados, urlGuia } from "@/lib/guias";
+import { SITE_URL, UNITS, breadcrumbSchema, jsonLdGraph, linkWhatsApp, urlUnidade } from "@/lib/seo";
 import { hrefProduto, tituloProduto } from "@/lib/vitrine";
 import { MessageCircle } from "lucide-react";
 
@@ -59,6 +60,7 @@ export default async function MarcaPage({ params }: Props) {
   const vitrine = await produtosDaMarca(m.name);
   const itens = vitrine?.itens ?? [];
   const outras = PARCEIROS.filter((p) => p.category === m.category && p !== m);
+  const guias = guiasRelacionados({ marca: m.name });
 
   return (
     <div className="min-h-screen bg-surface selection:bg-primary/20">
@@ -72,7 +74,7 @@ export default async function MarcaPage({ params }: Props) {
               name: `${m.name} na TG Distribuidora`,
               url: `${SITE_URL}${urlMarca(m.name)}`,
               inLanguage: "pt-BR",
-              about: { "@type": "Brand", name: m.name },
+              about: brandSchema(m.name, SITE_URL),
               isPartOf: { "@id": `${SITE_URL}/#website` },
               ...(itens.length
                 ? {
@@ -164,7 +166,7 @@ export default async function MarcaPage({ params }: Props) {
                   {UNITS.map((u) => (
                     <li key={u.slug}>
                       <a
-                        href={`https://wa.me/${u.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Olá! Vim pelo site e procuro produtos ${m.name}.`)}`}
+                        href={linkWhatsApp(u.whatsapp, `Olá! Vim pelo site e procuro produtos ${m.name}.`, `marca-${slugMarca(m.name)}`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-200 bg-white text-sm font-bold text-on-surface hover:border-primary hover:text-primary"
@@ -196,6 +198,19 @@ export default async function MarcaPage({ params }: Props) {
                   ))}
                 </ul>
               </div>
+            )}
+
+            {guias.length > 0 && (
+              <nav aria-label="Guias relacionados" className="mt-14">
+                <h2 className="text-2xl font-headline font-bold text-on-surface mb-4">Guias para instaladores</h2>
+                <ul className="space-y-2">
+                  {guias.map((g) => (
+                    <li key={g.slug}>
+                      <Link href={urlGuia(g)} className="text-primary underline">{g.titulo}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             )}
           </div>
         </section>

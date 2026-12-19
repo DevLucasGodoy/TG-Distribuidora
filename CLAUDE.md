@@ -5,7 +5,7 @@ Guidance for Claude Code when working in this repo.
 ## What this is
 
 Institutional website for **TG Distribuidora**, an electronic-security distributor in
-Mato Grosso do Sul, Brazil (authorized Hikvision / Intelbras / Dahua reseller; units in
+Mato Grosso do Sul, Brazil (authorized Hikvision reseller — Intelbras and Dahua were dropped in 2026, do not mention them; units in
 Dourados, Campo Grande, Ponta Porã, Três Lagoas). Marketing site — no app backend.
 UI copy is **pt-BR**.
 
@@ -171,3 +171,5 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+- `components/WhatsAppFiliais.tsx` — botão de WhatsApp que abre a escolha da filial (`<details>` nativo, funciona em server component). Use em vez de link fixo para a matriz. Todo link wa.me sai de `linkWhatsApp(e164, texto, origem)` em `lib/seo.ts`; a `origem` ("home", "guia-x", "busca") vai na mensagem entre colchetes e é o rastreio de onde o cliente veio — não remova.
+- `app/lojas/page.tsx` — índice das unidades; trilha das filiais é Lojas › cidade.

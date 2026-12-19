@@ -1,24 +1,26 @@
+import WhatsAppFiliais from "@/components/WhatsAppFiliais";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { GUIAS, urlGuia } from "@/lib/guias";
+import { GUIAS, guiaDaCategoria, urlGuia } from "@/lib/guias";
+import { buscarCategorias, hrefCategoria, lojaConfigurada } from "@/lib/vitrine";
 import { urlMarca } from "@/lib/marcas";
 import {
   SITE_NAME,
   SITE_URL,
-  UNITS,
   breadcrumbSchema,
   jsonLdGraph,
-  linkWhatsApp,
 } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+// O link para a categoria vem do Syncro: mesma janela de cache da loja.
+export const revalidate = 300;
 export const generateStaticParams = () => GUIAS.map((g) => ({ slug: g.slug }));
 
 const guiaDe = async (params: Props["params"]) => {
@@ -48,6 +50,9 @@ export default async function GuiaPage({ params }: Props) {
   const g = await guiaDe(params);
   if (!g) notFound();
   const outros = GUIAS.filter((x) => x !== g).slice(0, 3);
+  const cat = lojaConfigurada
+    ? ((await buscarCategorias().catch(() => [])) ?? []).find((c) => guiaDaCategoria(g, c.nome))
+    : undefined;
 
   return (
     <div className="min-h-screen bg-surface selection:bg-primary/20">
@@ -63,6 +68,7 @@ export default async function GuiaPage({ params }: Props) {
               url: `${SITE_URL}${urlGuia(g)}`,
               inLanguage: "pt-BR",
               dateModified: g.revisado,
+              mainEntityOfPage: `${SITE_URL}${urlGuia(g)}`,
               image: `${SITE_URL}/og-image.jpg`,
               author: { "@id": `${SITE_URL}/#organization` },
               publisher: { "@id": `${SITE_URL}/#organization` },
@@ -108,19 +114,16 @@ export default async function GuiaPage({ params }: Props) {
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
-                href={`/produtos?q=${encodeURIComponent(g.busca)}`}
+                href={cat ? hrefCategoria(cat) : `/produtos?q=${encodeURIComponent(g.busca)}`}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold text-sm"
               >
                 Ver no catálogo <ArrowRight className="w-4 h-4" />
               </Link>
-              <a
-                href={linkWhatsApp(UNITS[0].whatsapp, `Olá! Li o guia "${g.titulo}" no site e quero um orçamento.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-outline-variant text-primary font-bold text-sm hover:border-primary"
-              >
-                <MessageCircle className="w-4 h-4" /> Falar no WhatsApp
-              </a>
+              <WhatsAppFiliais
+                texto={`Olá! Li o guia "${g.titulo}" no site e quero um orçamento.`}
+                origem={`guia-${g.slug}`}
+                className="w-full px-6 py-3 rounded-lg border border-outline-variant text-primary font-bold text-sm hover:border-primary"
+              />
             </div>
             {g.marcas.length > 0 && (
               <p className="text-sm text-on-surface-variant mt-5">

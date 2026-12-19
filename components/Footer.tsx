@@ -14,10 +14,11 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-import { UNITS, SITE_EMAIL, SITE_PHONE, formatPhone, urlUnidade } from "@/lib/seo";
+import { UNITS, SITE_EMAIL, SITE_PHONE, HORARIO_LINHAS, formatPhone, linkWhatsApp, urlUnidade } from "@/lib/seo";
+import WhatsAppFiliais from "@/components/WhatsAppFiliais";
 import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
 
-const WHATSAPP_URL = "https://wa.me/5567992381330";
+const WHATSAPP_URL = linkWhatsApp(UNITS[0].whatsapp, "Olá! Vim pelo site da TG.", "rodape");
 
 const IconInstagram = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -73,10 +74,8 @@ const navLinks = [
   { label: "Política de Privacidade", href: "/privacidade" },
 ];
 
-function whatsappUrl(e164: string, city: string) {
-  const texto = `Olá! Vim pelo site e quero falar com a unidade de ${city}.`;
-  return `https://wa.me/${e164.replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;
-}
+const whatsappUrl = (e164: string, city: string) =>
+  linkWhatsApp(e164, `Olá! Vim pelo site e quero falar com a unidade de ${city}.`, "rodape");
 
 function mapsUrl(street: string, city: string) {
   return `https://maps.google.com/?q=${encodeURIComponent(`${street}, ${city}, MS`)}`;
@@ -148,31 +147,13 @@ export default function Footer() {
 
           {/* No celular os dois botões dividem a linha. */}
           <div className="grid grid-cols-2 sm:flex sm:flex-row sm:justify-center items-stretch sm:items-center gap-2 sm:gap-3 w-full lg:w-auto">
-            <m.a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 320, damping: 20 }}
-              className="relative inline-flex items-center justify-center gap-2 sm:gap-3 px-3 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-primary text-white text-sm sm:text-base font-bold shadow-lg shadow-primary/25 overflow-hidden group"
-            >
-              {/* brilho que cruza o botão no hover */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-white/25 skew-x-12 opacity-0 group-hover:opacity-100 group-hover:animate-shimmer"
-              />
-              <span className="relative flex items-center justify-center w-5 h-5">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-white/40 animate-pulse-ring"
-                />
-                <MessageCircle className="relative w-5 h-5" />
-              </span>
-              <span className="sm:hidden">WhatsApp</span>
-              <span className="hidden sm:inline">Falar no WhatsApp</span>
-              <ArrowRight className="hidden sm:block w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </m.a>
+            <WhatsAppFiliais
+              texto="Olá! Vim pelo site e quero um orçamento."
+              origem="rodape-cta"
+              rotulo="WhatsApp"
+              paraCima
+              className="w-full px-3 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-primary text-white text-sm sm:text-base font-bold shadow-lg shadow-primary/25"
+            />
 
             <a
               href={`tel:${SITE_PHONE}`}
@@ -269,9 +250,9 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2 text-neutral-600 text-xs">
                 <Clock className="w-3 h-3 text-primary shrink-0" />
-                Seg — Sex, 07:30 às 17:30
+                {HORARIO_LINHAS[0]}
               </p>
-              <p className="text-neutral-600 text-xs pl-5">Sáb, 07:30 às 11:30</p>
+              <p className="text-neutral-600 text-xs pl-5">{HORARIO_LINHAS[1]}</p>
             </div>
             <div className="sm:col-span-2 md:col-span-1 xl:col-span-2">
               <p className="text-neutral-400 text-[10px] uppercase tracking-widest mb-1">
@@ -437,6 +418,16 @@ export default function Footer() {
       </div>
 
       <BackToTop />
+      {/* WhatsApp flutuante à esquerda (o canto direito é do voltar-ao-topo). */}
+      <div className="fixed bottom-5 left-5 md:bottom-6 md:left-6 z-50">
+        <WhatsAppFiliais
+          texto="Olá! Vim pelo site da TG."
+          origem="flutuante"
+          rotulo=""
+          paraCima
+          className="tap-target w-12 h-12 rounded-full bg-primary text-white shadow-xl shadow-primary/30"
+        />
+      </div>
     </footer>
   );
 }
