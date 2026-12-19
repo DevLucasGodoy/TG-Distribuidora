@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.4] — 2026-12-19
+
+### Correções
+
+- Atualizado o Next.js e dependências com falhas de segurança conhecidas.
+- Site passa a enviar cabeçalhos de segurança (HTTPS obrigatório, proteção contra clickjacking e afins).
+
 ## [2.0.3] — 2026-12-19
 
 ### Ajustes

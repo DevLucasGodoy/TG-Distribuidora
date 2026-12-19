@@ -32,8 +32,38 @@ const imageHosts = [
   ...(process.env.NEXT_PUBLIC_IMAGE_HOSTS ?? '').split(',').map((h) => h.trim()),
 ].filter(Boolean);
 
+// CSP em Report-Only: o navegador só avisa no console, não bloqueia. Rode o site
+// uns dias, confira o console e, sem violações, troque o nome do header para
+// `Content-Security-Policy`. 'unsafe-inline' em script: o Next injeta scripts
+// inline (hidratação, JSON-LD) sem nonce.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://unpkg.com",
+  `img-src 'self' data: blob: https://*.tile.openstreetmap.org https://unpkg.com ${imageHosts.map((h) => `https://${h}`).join(' ')}`,
+  "font-src 'self'",
+  `connect-src 'self' ${process.env.NEXT_PUBLIC_SYNCRO_URL ?? ''}`.trim(),
+  "form-action 'self' https://formsubmit.co",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ');
+
+const securityHeaders = [
+  {key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains'},
+  {key: 'X-Frame-Options', value: 'DENY'},
+  {key: 'X-Content-Type-Options', value: 'nosniff'},
+  {key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin'},
+  {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()'},
+  {key: 'Content-Security-Policy-Report-Only', value: csp},
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  async headers() {
+    return [{source: '/(.*)', headers: securityHeaders}];
+  },
   env: {NEXT_PUBLIC_APP_VERSION: version},
   typescript: {
     ignoreBuildErrors: false,
