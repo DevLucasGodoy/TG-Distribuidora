@@ -137,6 +137,12 @@ export default function Footer() {
               Pronta entrega em quatro unidades no MS, preço de atacado e suporte
               técnico para instaladores.
             </p>
+            <Link
+              href="/contato?assunto=parceria#formulario"
+              className="inline-block mt-2 text-sm font-bold text-primary hover:underline"
+            >
+              É instalador ou revenda? Seja parceiro TG →
+            </Link>
           </div>
 
           {/* No celular os dois botões dividem a linha. */}

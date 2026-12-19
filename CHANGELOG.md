@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.2] — 2026-12-19
+
+### Ajustes
+
+- Rodapé: link "É instalador ou revenda? Seja parceiro TG", que abre o contato com o assunto Nova Parceria já escolhido.
+- Títulos de Contato e Marcas dizem o que a página oferece (contato e unidades em MS; marcas de segurança eletrônica no atacado).
+- Botões visíveis no modo Alto Contraste do Windows.
+- Dados para o Google: unidades marcadas como atacado, cada uma atendendo a sua cidade.
+
 ## [2.3.1] — 2026-12-19
 
 ### Ajustes

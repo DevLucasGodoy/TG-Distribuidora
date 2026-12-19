@@ -77,8 +77,8 @@ export default function MarcasPage() {
                 Excelência em Segurança
               </span>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-headline font-extrabold tracking-tighter text-on-surface leading-[1.1]">
-                Marcas que <br />
-                <span className="text-primary">Protegem o Futuro.</span>
+                Marcas de segurança <br />
+                <span className="text-primary">eletrônica no atacado.</span>
               </h1>
               <p className="text-base sm:text-lg text-on-surface-variant max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 Nossa rede de parceiros é composta pelos líderes globais em

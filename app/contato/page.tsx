@@ -69,6 +69,14 @@ function SuccessBanner() {
 }
 
 export default function ContatoPage() {
+  // ?assunto=parceria (link "Seja parceiro" do rodapé) já escolhe o assunto.
+  // Lido direto da URL no efeito: useSearchParams exigiria outro Suspense.
+  const assunto = React.useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('assunto') === 'parceria' && assunto.current) {
+      assunto.current.value = 'Nova Parceria';
+    }
+  }, []);
   const offices = [
     { name: 'Dourados', type: 'Matriz', address: 'R. Pedro Rigotti, 925 - Vila Santo André', mapsUrl: 'https://maps.google.com/?q=R.+Pedro+Rigotti,+925,+Vila+Santo+André,+Dourados,+MS', phone: '67 3032-3090', phone2: '67 3021-3150', whatsapp: '67 99238-1330', desc: 'Nossa matriz tecnológica, atendendo todo o cone sul com precisão técnica e suporte dedicado.', img: '/lojas/dourados.jpg' },
     { name: 'Campo Grande', type: 'Hub da Capital', address: 'Av. Salgado Filho, 1756', mapsUrl: 'https://maps.google.com/?q=Av.+Salgado+Filho,+1756,+Campo+Grande,+MS', phone: '67 3043-3090', phone2: '67 3042-3091', whatsapp: '67 3043-3090', desc: 'Logística estratégica e showroom de alta tecnologia para a capital do Mato Grosso do Sul.', img: '/lojas/campo-grande.jpg' },
@@ -92,7 +100,7 @@ export default function ContatoPage() {
             </StaggerItem>
             <StaggerItem>
               <h1 className="font-headline text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface leading-[0.95] mb-8">
-                O Hub da Rede <br/>de Segurança.
+                Contato e unidades <br/>da TG em MS.
               </h1>
             </StaggerItem>
             <StaggerItem>
@@ -233,7 +241,7 @@ export default function ContatoPage() {
               </div>
             </Reveal>
             <Reveal className="lg:col-span-7" direction="left" distance={40} delay={0.1}>
-              <form action={`https://formsubmit.co/${SITE_EMAIL}`} method="POST" className="space-y-8 p-8 bg-white/50 backdrop-blur-lg rounded-2xl border border-neutral-100 shadow-xl">
+              <form id="formulario" action={`https://formsubmit.co/${SITE_EMAIL}`} method="POST" className="space-y-8 p-8 bg-white/50 backdrop-blur-lg rounded-2xl border border-neutral-100 shadow-xl">
                 <input type="hidden" name="_captcha" value="false" />
                 <input type="hidden" name="_next" value={`${SITE_URL}/contato?success=true`} />
                 {/* Armadilha anti-spam: humano não vê nem preenche; robô preenche e o FormSubmit descarta. */}
@@ -250,7 +258,7 @@ export default function ContatoPage() {
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="contato-assunto" className="text-xs font-label uppercase tracking-widest text-on-surface-variant px-1 font-bold">Assunto</label>
-                  <select id="contato-assunto" name="subject" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:border-primary transition-all" required>
+                  <select id="contato-assunto" ref={assunto} name="subject" className="w-full bg-transparent border-0 border-b border-neutral-200 py-3 focus:border-primary transition-all" required>
                     <option value="">Selecione um assunto...</option>
                     <option value="Dúvidas Gerais">Dúvidas Gerais</option>
                     <option value="Suporte Técnico">Suporte Técnico</option>

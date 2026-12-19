@@ -252,3 +252,11 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+/* Alto Contraste do Windows: fundos somem, então botões e pílulas ganham borda. */
+@media (forced-colors: active) {
+  button,
+  a[class*="rounded"] {
+    border: 1px solid ButtonText;
+  }
+}

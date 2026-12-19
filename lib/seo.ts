@@ -200,7 +200,8 @@ export const websiteSchema = {
 };
 
 export const localBusinessSchemas = UNITS.map((u) => ({
-  '@type': 'ElectronicsStore',
+  // Atacado de eletrônicos: os dois tipos juntos (o Google aceita lista).
+  '@type': ['ElectronicsStore', 'WholesaleStore'],
   '@id': `${SITE_URL}${urlUnidade(u)}#loja`,
   name: u.name,
   parentOrganization: { '@id': `${SITE_URL}/#organization` },
@@ -224,6 +225,7 @@ export const localBusinessSchemas = UNITS.map((u) => ({
     longitude: u.lng,
   },
   openingHoursSpecification: OPENING_HOURS,
+  areaServed: { '@type': 'City', name: u.city, containedInPlace: { '@type': 'State', name: 'Mato Grosso do Sul' } },
   sameAs: SOCIAL_LINKS,
 }));
 
