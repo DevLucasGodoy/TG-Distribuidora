@@ -29,6 +29,10 @@ export type Unit = {
   city: string;
   postalCode?: string;
   phone: string;
+  /** Segundo fixo, quando há. */
+  phone2?: string;
+  /** Rótulo curto do cartão (Matriz, Capital…). */
+  tipo: string;
   /** WhatsApp de vendas da unidade, E.164 (os mesmos números de /contato). */
   whatsapp: string;
   lat: number;
@@ -62,6 +66,8 @@ export const UNITS: Unit[] = [
     street: 'R. Pedro Rigotti, 925 - Vila Santo André',
     city: 'Dourados',
     phone: '+556730323090',
+    phone2: '+556730213150',
+    tipo: 'Matriz',
     whatsapp: '+5567992381330',
     lat: -22.2235,
     lng: -54.8064,
@@ -75,6 +81,8 @@ export const UNITS: Unit[] = [
     street: 'Av. Salgado Filho, 1756',
     city: 'Campo Grande',
     phone: '+556730433090',
+    phone2: '+556730423091',
+    tipo: 'Capital',
     whatsapp: '+556730433090',
     lat: -20.4697,
     lng: -54.6201,
@@ -87,6 +95,7 @@ export const UNITS: Unit[] = [
     street: 'Av. Paraguai, 2310 - Centro',
     city: 'Ponta Porã',
     phone: '+556734316421',
+    tipo: 'Fronteira',
     whatsapp: '+5567999963043',
     lat: -22.5361,
     lng: -55.7258,
@@ -99,6 +108,7 @@ export const UNITS: Unit[] = [
     street: 'R. Darcí Pio, 1333 - Santos Dumont',
     city: 'Três Lagoas',
     phone: '+5567999941447',
+    tipo: 'Leste',
     whatsapp: '+5567999941447',
     lat: -20.8494,
     lng: -51.7042,
@@ -324,3 +334,11 @@ export const faqPageSchema = {
     },
   })),
 };
+
+/** Link wa.me com mensagem pronta. */
+export const linkWhatsApp = (e164: string, texto: string) =>
+  `https://wa.me/${e164.replace(/\D/g, '')}?text=${encodeURIComponent(texto)}`;
+
+/** Endereço da unidade no Google Maps. */
+export const mapsUnidade = (u: Unit) =>
+  `https://maps.google.com/?q=${encodeURIComponent(`${u.street}, ${u.city}, MS`)}`;

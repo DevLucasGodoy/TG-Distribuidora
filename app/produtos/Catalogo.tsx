@@ -34,6 +34,7 @@ import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
 import ProdutoCard from "@/components/loja/ProdutoCard";
 import { useListaOrcamento } from "@/components/loja/ListaOrcamento";
+import { UNITS, linkWhatsApp } from "@/lib/seo";
 import {
   buscarCategorias,
   buscarVitrine,
@@ -415,6 +416,7 @@ function Catalogo({ dados }: { dados: DadosServidor }) {
             <Aviso
               titulo={q ? `Nada encontrado para “${q}”.` : "Nenhum produto nesta categoria."}
               texto="Tente outra palavra ou fale com um vendedor: nem todo item do estoque aparece no site."
+              busca={q}
             />
           ) : (
             <>
@@ -579,18 +581,31 @@ function GradeCarregando() {
   );
 }
 
-function Aviso({ titulo, texto }: { titulo: string; texto?: string }) {
+function Aviso({ titulo, texto, busca }: { titulo: string; texto?: string; busca?: string }) {
   return (
     <div className="py-16 md:py-24 text-center max-w-md mx-auto">
       <p className="text-lg font-headline font-bold text-on-surface">{titulo}</p>
       {texto && <p className="mt-2 text-on-surface-variant">{texto}</p>}
-      <Link
-        href="/contato"
-        className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold text-sm"
-      >
-        <MessageCircle className="w-4 h-4" />
-        Falar com a TG
-      </Link>
+      {busca ? (
+        // Busca sem resultado: o vendedor recebe o que a pessoa procurou.
+        <a
+          href={linkWhatsApp(UNITS[0].whatsapp, `Olá! Vim pelo site e procuro: ${busca}`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold text-sm"
+        >
+          <MessageCircle className="w-4 h-4" />
+          Perguntar no WhatsApp
+        </a>
+      ) : (
+        <Link
+          href="/contato"
+          className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold text-sm"
+        >
+          <MessageCircle className="w-4 h-4" />
+          Falar com a TG
+        </Link>
+      )}
     </div>
   );
 }

@@ -36,6 +36,8 @@ export type ItemLista = {
 export const MAX_ITENS = 50;
 const QTD_MAX = 99_999;
 const CHAVE_STORAGE = "tg-lista-orcamento";
+// Última filial escolhida: quem volta não precisa escolher de novo.
+const CHAVE_FILIAL = "tg-lista-filial";
 
 type Ctx = {
   itens: ItemLista[];
@@ -159,6 +161,7 @@ function PainelLista() {
   const { itens, aberta, fechar, mudarQtd, remover, limpar } = useListaOrcamento();
   const [filiais, setFiliais] = React.useState<FilialAtendimento[] | null>(null);
   const [filial, setFilial] = React.useState<number | null>(null);
+  const seletorFilial = React.useRef<HTMLSelectElement>(null);
   const [enviando, setEnviando] = React.useState(false);
   const [erro, setErro] = React.useState<string | null>(null);
   const painel = React.useRef<HTMLElement>(null);
@@ -178,13 +181,21 @@ function PainelLista() {
     buscarFiliaisAtendimento()
       .then((f) => {
         setFiliais(f);
+        const salva = Number(localStorage.getItem(CHAVE_FILIAL));
         if (f.length === 1) setFilial(f[0].codigo);
+        else if (f.some((x) => x.codigo === salva)) setFilial(salva);
       })
       .catch(() => setFiliais([]));
   }, [aberta, filiais]);
 
   async function enviar() {
-    if (!filial || itens.length === 0) return;
+    // Sem filial: em vez de botão morto, diz o que falta e leva ao campo.
+    if (!filial) {
+      setErro("Escolha a filial que vai atender o seu orçamento.");
+      seletorFilial.current?.focus();
+      return;
+    }
+    if (itens.length === 0) return;
     setErro(null);
     setEnviando(true);
     // A janela abre AGORA, ainda dentro do clique: aberta depois do `await`,
@@ -352,7 +363,13 @@ function PainelLista() {
                     <select
                       id="lista-filial"
                       value={filial ?? ""}
-                      onChange={(e) => setFilial(Number(e.target.value) || null)}
+                      ref={seletorFilial}
+                      onChange={(e) => {
+                        const v = Number(e.target.value) || null;
+                        setFilial(v);
+                        setErro(null);
+                        if (v) localStorage.setItem(CHAVE_FILIAL, String(v));
+                      }}
                       className="w-full h-11 px-3 rounded-lg bg-white border border-neutral-200 text-sm font-medium focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
                     >
                       <option value="">Escolha a filial</option>
@@ -375,7 +392,7 @@ function PainelLista() {
                 <button
                   type="button"
                   onClick={enviar}
-                  disabled={!filial || enviando}
+                  disabled={enviando}
                   className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-primary text-white font-bold shadow-xl shadow-primary/25 hover:opacity-90 transition-opacity disabled:opacity-40 disabled:shadow-none"
                 >
                   {enviando ? (

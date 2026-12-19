@@ -27,56 +27,22 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { FaixaMaisVendidos } from "@/components/loja/GaleriaCircular";
 import { Reveal, Stagger, StaggerItem, CountUp } from "@/components/Motion";
+import { HORARIO_TEXTO, UNITS, formatPhone, linkWhatsApp, mapsUnidade } from "@/lib/seo";
 
 export default function HomePage() {
-  const locations = [
-    {
-      name: "Dourados",
-      type: "MATRIZ",
-      address: "R. Pedro Rigotti, 925 - Vila Santo André",
-      mapsUrl:
-        "https://maps.google.com/?q=R.+Pedro+Rigotti,+925,+Vila+Santo+André,+Dourados,+MS",
-      phone: "67 3032-3090",
-      phone2: "67 3021-3150",
-      whatsapp: "67 99238-1330",
-      hours: "Seg - Sex: 08:00 - 18:00",
-      img: "/lojas/dourados.jpg",
-    },
-    {
-      name: "Campo Grande",
-      type: "HUB REGIONAL",
-      address: "Av. Salgado Filho, 1756",
-      mapsUrl:
-        "https://maps.google.com/?q=Av.+Salgado+Filho,+1756,+Campo+Grande,+MS",
-      phone: "67 3043-3090",
-      phone2: "67 3042-3091",
-      whatsapp: "67 3043-3090",
-      hours: "Seg - Sex: 08:00 - 18:00",
-      img: "/lojas/campo-grande.jpg",
-    },
-    {
-      name: "Ponta Porã",
-      type: "FRONTEIRA",
-      address: "Av. Paraguai, 2310 - Centro",
-      mapsUrl:
-        "https://maps.google.com/?q=Av.+Paraguai,+2310,+Centro,+Ponta+Porã,+MS",
-      phone: "67 3431-6421",
-      whatsapp: "67 99996-3043",
-      hours: "Seg - Sex: 08:00 - 18:00",
-      img: "/lojas/ponta-pora.jpg",
-    },
-    {
-      name: "Três Lagoas",
-      type: "HUB LESTE",
-      address: "R. Darcí Pio, 1333 - Santos Dumont",
-      mapsUrl:
-        "https://maps.google.com/?q=R.+Darcí+Pio,+1333,+Santos+Dumont,+Três+Lagoas,+MS",
-      phone: "67 99994-1447",
-      whatsapp: "67 99994-1447",
-      hours: "Seg - Sex: 08:00 - 18:00",
-      img: "/lojas/tres-lagoas.jpg",
-    },
-  ];
+  // Unidades vêm de lib/seo.ts (fonte única de endereço e telefone).
+  const locations = UNITS.map((u) => ({
+    name: u.city,
+    type: u.tipo.toUpperCase(),
+    address: u.street,
+    mapsUrl: mapsUnidade(u),
+    phone: formatPhone(u.phone),
+    phone2: u.phone2 ? formatPhone(u.phone2) : "",
+    whatsapp: formatPhone(u.whatsapp),
+    waUrl: linkWhatsApp(u.whatsapp, "Olá! Vim pelo site da TG."),
+    hours: HORARIO_TEXTO,
+    img: u.img,
+  }));
 
 
   return (
@@ -129,18 +95,20 @@ export default function HomePage() {
                   href="/produtos"
                   className="px-8 py-4 bg-primary text-white rounded-lg font-bold text-lg shadow-xl shadow-primary/20 hover:opacity-90 transition-all flex items-center justify-center gap-2"
                 >
-                  Explorar Catálogo
+                  Montar orçamento
                   <ArrowRight className="w-5 h-5" />
                 </Link>
-                {/* Borda em opacidade cheia: o `/30` anterior foi escrito contra um
-                    token inexistente (a classe era descartada no build), então nunca
-                    chegou a ser calibrado — a 30% o contorno ficaria invisível. */}
-                <Link
-                  href="/contato"
-                  className="hover-lift px-8 py-4 border border-outline-variant text-primary rounded-lg font-bold text-lg hover:bg-surface-container-low hover:border-primary transition-colors"
+                {/* Instalador prefere WhatsApp a formulário: o secundário vai direto
+                    para o vendedor da matriz. */}
+                <a
+                  href={linkWhatsApp(UNITS[0].whatsapp, "Olá! Vim pelo site da TG e quero um orçamento.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover-lift px-8 py-4 border border-outline-variant text-primary rounded-lg font-bold text-lg hover:bg-surface-container-low hover:border-primary transition-colors flex items-center justify-center gap-2"
                 >
-                  Entrar em Contato
-                </Link>
+                  <MessageCircle className="w-5 h-5" />
+                  Falar no WhatsApp
+                </a>
               </StaggerItem>
             </Stagger>
 
@@ -234,7 +202,7 @@ export default function HomePage() {
                   <div className="space-y-3 mb-6">
                     {loc.address && (
                       <a
-                        href={(loc as any).mapsUrl}
+                        href={loc.mapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-start gap-3 text-on-surface-variant hover:text-primary transition-colors group/maps"
@@ -249,14 +217,19 @@ export default function HomePage() {
                       <PhoneCall className="w-4 h-4" />
                       <span className="text-xs">
                         {loc.phone}
-                        {(loc as any).phone2 ? ` / ${(loc as any).phone2}` : ""}
+                        {loc.phone2 ? ` / ${loc.phone2}` : ""}
                       </span>
                     </div>
                     {loc.whatsapp && (
-                      <div className="flex items-center gap-3 text-secondary font-bold">
+                      <a
+                        href={loc.waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 text-secondary font-bold hover:text-primary"
+                      >
                         <MessageCircle className="w-4 h-4" />
                         <span className="text-xs">{loc.whatsapp}</span>
-                      </div>
+                      </a>
                     )}
                     <div className="flex items-center gap-3 text-on-surface-variant">
                       <Clock className="w-4 h-4" />

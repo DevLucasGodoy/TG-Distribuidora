@@ -154,3 +154,23 @@ export const slugMarca = (nome: string) =>
   nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 export const urlMarca = (nome: string) => `/marcas/${slugMarca(nome)}`;
+
+const normal = (s: string) => slugMarca(s);
+
+/**
+ * Produtos da marca no Syncro: busca pelo nome e fica só com o que tem o
+ * campo `marca` igual (a busca é texto livre e traz item que só cita o nome).
+ * `null` = Syncro fora do ar ou não configurado: quem chama NÃO deve tratar
+ * como "marca sem produto" (senão um apagão do Syncro tira as marcas do Google).
+ */
+export async function produtosDaMarca(nome: string) {
+  const { buscarVitrine, lojaConfigurada } = await import("@/lib/vitrine");
+  if (!lojaConfigurada) return null;
+  try {
+    const r = await buscarVitrine({ q: nome, limit: 48 });
+    const itens = r.itens.filter((i) => i.marca && normal(i.marca) === normal(nome)).slice(0, 24);
+    return { itens, formatoPreco: r.formatoPreco };
+  } catch {
+    return null;
+  }
+}

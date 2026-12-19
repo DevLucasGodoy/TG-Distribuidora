@@ -1,7 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL, UNITS, urlUnidade } from '@/lib/seo';
-import { PARCEIROS, urlMarca } from '@/lib/marcas';
-import { buscarVitrine, hrefProduto, lojaConfigurada } from '@/lib/vitrine';
+import { PARCEIROS, produtosDaMarca, urlMarca } from '@/lib/marcas';
+import {
+  MIN_PRODUTOS_CATEGORIA,
+  buscarCategorias,
+  buscarVitrine,
+  hrefCategoria,
+  hrefProduto,
+  lojaConfigurada,
+} from '@/lib/vitrine';
 
 type Route = {
   path: string;
@@ -20,8 +27,6 @@ const ROUTES: Route[] = [
   { path: '/privacidade', priority: 0.2, changeFrequency: 'yearly' },
   // Páginas das filiais (app/lojas/[cidade]), geradas de UNITS.
   ...UNITS.map((u) => ({ path: urlUnidade(u), priority: 0.8, changeFrequency: 'monthly' as const })),
-  // Páginas das marcas (app/marcas/[marca]), geradas de PARCEIROS.
-  ...PARCEIROS.map((m) => ({ path: urlMarca(m.name), priority: 0.7, changeFrequency: 'weekly' as const })),
 ];
 
 // Mesmo cache da página do produto: o Syncro é consultado no máximo a cada 5 min.
@@ -61,5 +66,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly' as const,
     priority: 0.6,
   }));
-  return [...fixas, ...produtos];
+  // Marcas: fica de fora só a que o Syncro confirmou sem produto (noindex).
+  const marcas = (
+    await Promise.all(
+      PARCEIROS.map(async (m) => ((await produtosDaMarca(m.name))?.itens.length === 0 ? null : m)),
+    )
+  )
+    .filter((m) => m !== null)
+    .map((m) => ({ url: `${SITE_URL}${urlMarca(m.name)}`, changeFrequency: 'weekly' as const, priority: 0.7 }));
+  // Categorias com produto suficiente (as demais são noindex).
+  const categorias = lojaConfigurada
+    ? ((await buscarCategorias().catch(() => [])) ?? [])
+        .filter((c) => c.quantidade >= MIN_PRODUTOS_CATEGORIA)
+        .map((c) => ({ url: `${SITE_URL}${hrefCategoria(c)}`, changeFrequency: 'weekly' as const, priority: 0.8 }))
+    : [];
+  return [...fixas, ...categorias, ...marcas, ...produtos];
 }

@@ -20,7 +20,7 @@ import {
 // pré-renderizado para o Google e os bots de IA lerem sem executar JS.
 import FaqSection from '@/components/FaqSection';
 import Link from 'next/link';
-import { SITE_URL, SITE_EMAIL } from '@/lib/seo';
+import { SITE_URL, SITE_EMAIL, UNITS, formatPhone, linkWhatsApp, mapsUnidade } from '@/lib/seo';
 import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -77,12 +77,19 @@ export default function ContatoPage() {
       assunto.current.value = 'Nova Parceria';
     }
   }, []);
-  const offices = [
-    { name: 'Dourados', type: 'Matriz', address: 'R. Pedro Rigotti, 925 - Vila Santo André', mapsUrl: 'https://maps.google.com/?q=R.+Pedro+Rigotti,+925,+Vila+Santo+André,+Dourados,+MS', phone: '67 3032-3090', phone2: '67 3021-3150', whatsapp: '67 99238-1330', desc: 'Nossa matriz tecnológica, atendendo todo o cone sul com precisão técnica e suporte dedicado.', img: '/lojas/dourados.jpg' },
-    { name: 'Campo Grande', type: 'Hub da Capital', address: 'Av. Salgado Filho, 1756', mapsUrl: 'https://maps.google.com/?q=Av.+Salgado+Filho,+1756,+Campo+Grande,+MS', phone: '67 3043-3090', phone2: '67 3042-3091', whatsapp: '67 3043-3090', desc: 'Logística estratégica e showroom de alta tecnologia para a capital do Mato Grosso do Sul.', img: '/lojas/campo-grande.jpg' },
-    { name: 'Ponta Porã', type: 'Logística Fronteira', address: 'Av. Paraguai, 2310 - Centro', mapsUrl: 'https://maps.google.com/?q=Av.+Paraguai,+2310,+Centro,+Ponta+Porã,+MS', phone: '67 3431-6421', whatsapp: '67 99996-3043', desc: 'Ponto estratégico de distribuição e atendimento regional para a região de fronteira.', img: '/lojas/ponta-pora.jpg' },
-    { name: 'Três Lagoas', type: 'Expansão Leste', address: 'R. Darcí Pio, 1333 - Santos Dumont', mapsUrl: 'https://maps.google.com/?q=R.+Darcí+Pio,+1333,+Santos+Dumont,+Três+Lagoas,+MS', phone: '67 99994-1447', whatsapp: '67 99994-1447', desc: 'Atendimento especializado para a região industrial e costa leste, garantindo agilidade no suporte.', img: '/lojas/tres-lagoas.jpg' }
-  ];
+  // Unidades vêm de lib/seo.ts (fonte única de endereço e telefone).
+  const offices = UNITS.map((u) => ({
+    name: u.city,
+    type: u.tipo,
+    address: u.street,
+    mapsUrl: mapsUnidade(u),
+    phone: formatPhone(u.phone),
+    phone2: u.phone2 ? formatPhone(u.phone2) : '',
+    whatsapp: formatPhone(u.whatsapp),
+    waUrl: linkWhatsApp(u.whatsapp, 'Olá! Vim pelo site da TG.'),
+    desc: u.resumo,
+    img: u.img,
+  }));
 
   return (
     <div className="min-h-screen bg-surface selection:bg-primary/20">
@@ -154,28 +161,33 @@ export default function ContatoPage() {
                     {office.desc}
                   </p>
                   <div className="pt-4 border-t border-neutral-100 space-y-2">
-                    {(office as any).address && (
+                    {office.address && (
                       <a
-                        href={(office as any).mapsUrl}
+                        href={office.mapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-start gap-3 text-sm font-medium text-tertiary hover:text-primary transition-colors group/maps"
                       >
                         <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
-                        <span className="text-xs leading-relaxed underline-offset-2 group-hover/maps:underline">{(office as any).address}, {office.name}/MS</span>
+                        <span className="text-xs leading-relaxed underline-offset-2 group-hover/maps:underline">{office.address}, {office.name}/MS</span>
                       </a>
                     )}
-                    {(office as any).phone && (
+                    {office.phone && (
                       <div className="flex items-center gap-3 text-sm font-medium text-on-surface-variant">
                         <PhoneCall className="w-4 h-4" />
-                        <span className="text-xs">{(office as any).phone}{(office as any).phone2 ? ` / ${(office as any).phone2}` : ''}</span>
+                        <span className="text-xs">{office.phone}{office.phone2 ? ` / ${office.phone2}` : ''}</span>
                       </div>
                     )}
                     {office.whatsapp && (
-                      <div className="flex items-center gap-3 text-sm font-bold text-secondary">
+                      <a
+                        href={office.waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 text-sm font-bold text-secondary hover:text-primary"
+                      >
                         <MessageCircle className="w-4 h-4" />
                         <span>{office.whatsapp}</span>
-                      </div>
+                      </a>
                     )}
                   </div>
                   <div className="mt-4 overflow-hidden rounded-lg h-32 relative bg-neutral-50">

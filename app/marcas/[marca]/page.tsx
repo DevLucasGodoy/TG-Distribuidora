@@ -10,9 +10,10 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProdutoCard from "@/components/loja/ProdutoCard";
-import { PARCEIROS, slugMarca, urlMarca } from "@/lib/marcas";
+import { PARCEIROS, produtosDaMarca, slugMarca, urlMarca } from "@/lib/marcas";
 import { SITE_URL, UNITS, breadcrumbSchema, jsonLdGraph, urlUnidade } from "@/lib/seo";
-import { buscarVitrine, hrefProduto, lojaConfigurada, tituloProduto } from "@/lib/vitrine";
+import { hrefProduto, tituloProduto } from "@/lib/vitrine";
+import { MessageCircle } from "lucide-react";
 
 type Props = { params: Promise<{ marca: string }> };
 
@@ -32,12 +33,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = await marcaDe(params);
   if (!m) return {};
   const title = `${m.name} em Mato Grosso do Sul`;
+  // Syncro respondeu e a marca não tem produto: página rasa, fora do Google.
+  const vazia = (await produtosDaMarca(m.name))?.itens.length === 0;
   const description = `Produtos ${m.name} no atacado na TG Distribuidora: ${m.desc} Estoque em Dourados, Campo Grande, Ponta Porã e Três Lagoas, orçamento pelo WhatsApp.`;
   return {
     // `absolute`: o layout de /marcas define título fixo e corta o template do raiz.
     title: { absolute: `${title} | TG Distribuidora` },
     description,
     alternates: { canonical: urlMarca(m.name) },
+    ...(vazia ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: `${title} | TG Distribuidora`,
       description,
@@ -52,9 +56,7 @@ export default async function MarcaPage({ params }: Props) {
   const m = await marcaDe(params);
   if (!m) notFound();
 
-  const vitrine = lojaConfigurada
-    ? await buscarVitrine({ q: m.name, limit: 24 }).catch(() => null)
-    : null;
+  const vitrine = await produtosDaMarca(m.name);
   const itens = vitrine?.itens ?? [];
   const outras = PARCEIROS.filter((p) => p.category === m.category && p !== m);
 
@@ -154,10 +156,26 @@ export default async function MarcaPage({ params }: Props) {
                 ))}
               </div>
             ) : (
-              <p className="text-on-surface-variant">
-                Consulte a disponibilidade de produtos {m.name} com um vendedor.{" "}
-                <Link href="/contato" className="text-primary underline">Fale com um vendedor</Link>.
-              </p>
+              <div>
+                <p className="text-on-surface-variant mb-4">
+                  Consulte a disponibilidade de produtos {m.name} com o vendedor da sua unidade:
+                </p>
+                <ul className="flex flex-wrap gap-2">
+                  {UNITS.map((u) => (
+                    <li key={u.slug}>
+                      <a
+                        href={`https://wa.me/${u.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Olá! Vim pelo site e procuro produtos ${m.name}.`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-200 bg-white text-sm font-bold text-on-surface hover:border-primary hover:text-primary"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        {u.city}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             {outras.length > 0 && (

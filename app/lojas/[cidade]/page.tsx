@@ -21,10 +21,19 @@ import {
   localBusinessSchemas,
   urlUnidade,
 } from "@/lib/seo";
+import {
+  MIN_PRODUTOS_CATEGORIA,
+  buscarCategorias,
+  hrefCategoria,
+  lojaConfigurada,
+  tituloProduto,
+} from "@/lib/vitrine";
 
 type Props = { params: Promise<{ cidade: string }> };
 
 export const dynamicParams = false;
+// As categorias vêm do Syncro: mesma janela de cache da loja.
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return UNITS.map((u) => ({ cidade: u.slug }));
@@ -64,6 +73,9 @@ export default async function LojaPage({ params }: Props) {
   if (!u) notFound();
   const i = UNITS.indexOf(u);
   const outras = UNITS.filter((x) => x !== u);
+  const categorias = lojaConfigurada
+    ? ((await buscarCategorias().catch(() => [])) ?? []).filter((c) => c.quantidade >= MIN_PRODUTOS_CATEGORIA)
+    : [];
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${u.street}, ${u.city}, MS`)}`;
 
   return (
@@ -168,6 +180,26 @@ export default async function LojaPage({ params }: Props) {
               <p className="text-on-surface-variant">{HORARIO_TEXTO}</p>
             </div>
           </div>
+
+          {categorias.length > 0 && (
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-14">
+              <h2 className="text-2xl font-headline font-bold text-on-surface mb-4">
+                Produtos em {u.city}
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {categorias.map((c) => (
+                  <li key={c.codigo}>
+                    <Link
+                      href={hrefCategoria(c)}
+                      className="inline-block px-3 py-1.5 rounded-full border border-neutral-200 bg-white text-sm text-on-surface hover:border-primary hover:text-primary"
+                    >
+                      {tituloProduto(c.nome)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-14">
             <h2 className="text-2xl font-headline font-bold text-on-surface mb-4">

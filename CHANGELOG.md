@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.4.0] — 2026-12-19
+
+### Novidades
+
+- Página própria para cada categoria do catálogo (ex.: /produtos/categoria/12-cftv), com produtos, subcategorias e links para as unidades. Categorias pequenas ficam fora do Google.
+- Páginas de filial listam as categorias disponíveis.
+
+### Ajustes
+
+- Página de marca mostra só produtos daquela marca; sem produto, oferece WhatsApp por filial e sai do Google.
+- Lista de orçamento lembra a filial escolhida e explica o que falta quando a filial não foi escolhida.
+- Busca sem resultado oferece WhatsApp com o termo procurado.
+- Home: botões "Montar orçamento" e "Falar no WhatsApp". WhatsApp das unidades clicável na home e no contato.
+- Endereços e telefones da home e do contato vêm da mesma fonte do restante do site.
+
 ## [2.3.2] — 2026-12-19
 
 ### Ajustes

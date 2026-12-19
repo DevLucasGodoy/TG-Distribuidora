@@ -223,3 +223,17 @@ export function codDoSegmento(seg: string): number | null {
   const m = /^(\d{1,10})(?:-|$)/.exec(seg);
   return m ? Number(m[1]) : null;
 }
+
+/** URL da página da categoria: `/produtos/categoria/12-cftv`. Só o código importa. */
+export function hrefCategoria(c: { codigo: number; nome: string }): string {
+  const slug = c.nome
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `/produtos/categoria/${c.codigo}${slug ? `-${slug}` : ""}`;
+}
+
+/** Categoria com menos que isto fica fora do Google (noindex, fora do sitemap): página rasa. */
+export const MIN_PRODUTOS_CATEGORIA = 8;
