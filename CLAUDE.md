@@ -149,6 +149,7 @@ filial que o visitante escolher.
 - `app/page.tsx` — home; testimonials carousel array lives here.
 - `app/lojas/[cidade]/page.tsx` — página de cada filial (SEO local), gerada de `UNITS` em `lib/seo.ts` (`slug`, `img`, `resumo`). Filial nova = item novo em `UNITS`; página, sitemap e schema saem sozinhos.
 - `app/llms.txt/route.ts` → /llms.txt, `app/privacidade/page.tsx`, `app/not-found.tsx`. A política descreve só o que o site faz (FormSubmit, lista no localStorage, sem cookies de rastreamento): mudou isso, atualize a política.
+- `lib/guias.ts` — `GUIAS` alimenta `/guias` e `/guias/[slug]` (schema Article, sitemap, llms.txt). Guia novo = item novo no array. Só conteúdo técnico geral: nada de preço, prazo ou condição comercial.
 - `lib/marcas.ts` — `PARCEIROS` (logo, categoria, descrição) alimenta `/marcas` e `/marcas/[marca]`. **JSON-LD de seção vai no `page.tsx`, não no `layout.tsx`**: o layout embrulha as rotas filhas e o schema vazaria (trilha duplicada em produto e marca).
 - `old/` — legacy PHP/CodeIgniter site, reference only. Do not edit.
 

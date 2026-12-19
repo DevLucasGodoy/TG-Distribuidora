@@ -67,6 +67,7 @@ const navLinks = [
   { label: "Sobre Nós", href: "/sobre" },
   { label: "Marcas Parceiras", href: "/marcas" },
   { label: "Produtos", href: "/produtos" },
+  { label: "Guias para Instaladores", href: "/guias" },
   { label: "Contato", href: "/contato" },
   { label: "Perguntas Frequentes", href: "/contato#faq" },
   { label: "Política de Privacidade", href: "/privacidade" },

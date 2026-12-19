@@ -1,3 +1,4 @@
+import { GUIAS, urlGuia } from "@/lib/guias";
 // /llms.txt (llmstxt.org): resumo do site em Markdown para assistentes de IA
 // (ChatGPT, Perplexity, Gemini). Sai de lib/seo.ts: endereço, telefone e
 // horário acompanham sem editar aqui.
@@ -44,6 +45,8 @@ ${unidades}
 
 - [Produtos](${SITE_URL}/produtos): catálogo com estoque das filiais e orçamento pelo WhatsApp
 - [Marcas](${SITE_URL}/marcas): fabricantes representados
+- [Guias para instaladores](${SITE_URL}/guias): CFTV, alarme, fonte e PoE
+${GUIAS.map((g) => `  - [${g.titulo}](${SITE_URL}${urlGuia(g)})`).join("\n")}
 - [Sobre](${SITE_URL}/sobre): história da empresa
 - [Contato](${SITE_URL}/contato): formulário, unidades e perguntas frequentes
 - [Política de privacidade](${SITE_URL}/privacidade)

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.5.0] — 2026-12-19
+
+### Novidades
+
+- Seção Guias para Instaladores (/guias) com 5 guias: DVR ou NVR, HD por câmera, câmera analógica ou IP, fonte/cabo/PoE e alarme com fio ou sem fio. Cada guia leva ao catálogo, às marcas e ao WhatsApp. Link no rodapé.
+
 ## [2.4.0] — 2026-12-19
 
 ### Novidades

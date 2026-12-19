@@ -1,3 +1,4 @@
+import { GUIAS, urlGuia } from '@/lib/guias';
 import type { MetadataRoute } from 'next';
 import { SITE_URL, UNITS, urlUnidade } from '@/lib/seo';
 import { PARCEIROS, produtosDaMarca, urlMarca } from '@/lib/marcas';
@@ -23,6 +24,8 @@ const ROUTES: Route[] = [
   { path: '/marcas', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/contato', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/sobre', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/guias', priority: 0.7, changeFrequency: 'monthly' },
+  ...GUIAS.map((g) => ({ path: urlGuia(g), priority: 0.6, changeFrequency: 'monthly' as const })),
   { path: '/first-class-dev', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/privacidade', priority: 0.2, changeFrequency: 'yearly' },
   // Páginas das filiais (app/lojas/[cidade]), geradas de UNITS.
