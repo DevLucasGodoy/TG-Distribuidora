@@ -12,7 +12,7 @@ export const SITE_URL =
 export const SITE_NAME = 'TG Distribuidora';
 
 export const SITE_DESCRIPTION =
-  'Distribuidora de segurança eletrônica em Mato Grosso do Sul. CFTV, alarmes, controle de acesso, automatização de portões, cabos e energia solar. Revenda autorizada Hikvision, Intelbras e Dahua com unidades em Dourados, Campo Grande, Ponta Porã e Três Lagoas.';
+  'Distribuidora de segurança eletrônica em Mato Grosso do Sul. CFTV, alarmes, controle de acesso, automatização de portões, cabos e energia solar. Revenda autorizada Hikvision, com unidades em Dourados, Campo Grande, Ponta Porã e Três Lagoas.';
 
 export const SITE_EMAIL = 'contato@tgdistribuidora.com.br';
 export const SITE_PHONE = '+556730323090';
@@ -42,7 +42,7 @@ export const UNITS: Unit[] = [
     street: 'R. Pedro Rigotti, 925 - Vila Santo André',
     city: 'Dourados',
     phone: '+556730323090',
-    whatsapp: '+5567999583090',
+    whatsapp: '+5567992381330',
     lat: -22.2235,
     lng: -54.8064,
     isHQ: true,
@@ -94,8 +94,6 @@ const OPENING_HOURS = [
 
 export const BRANDS = [
   'Hikvision',
-  'Intelbras',
-  'Dahua',
   'JFL',
   'AGL',
   'IPEC',

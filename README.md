@@ -4,7 +4,7 @@
 
 **A maior distribuidora de tecnologia em segurança eletrônica do Mato Grosso do Sul.**
 
-Site institucional da TG Distribuidora — distribuidora autorizada Hikvision, Intelbras e Dahua, com unidades em Dourados (matriz), Campo Grande, Ponta Porã e Três Lagoas.
+Site institucional da TG Distribuidora — distribuidora autorizada Hikvision, com unidades em Dourados (matriz), Campo Grande, Ponta Porã e Três Lagoas.
 
 ## Stack
 

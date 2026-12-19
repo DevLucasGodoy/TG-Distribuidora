@@ -364,7 +364,7 @@ export default function MarcasPage() {
                 {[
                   {
                     title: "Marcas originais, com nota",
-                    desc: "Revenda autorizada Hikvision, Intelbras, Dahua, Garen, Rossi e outras: produto com nota fiscal e garantia do fabricante.",
+                    desc: "Revenda autorizada Hikvision, Garen, Rossi e outras: produto com nota fiscal e garantia do fabricante.",
                     icon: ShieldCheck,
                     bg: "bg-primary/10",
                     color: "text-primary",

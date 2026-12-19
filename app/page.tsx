@@ -37,7 +37,7 @@ export default function HomePage() {
         "https://maps.google.com/?q=R.+Pedro+Rigotti,+925,+Vila+Santo+André,+Dourados,+MS",
       phone: "67 3032-3090",
       phone2: "67 3021-3150",
-      whatsapp: "67 99958-3090",
+      whatsapp: "67 99238-1330",
       hours: "Seg - Sex: 08:00 - 18:00",
       img: "/lojas/dourados.jpg",
     },
@@ -185,7 +185,7 @@ export default function HomePage() {
               <StaggerItem>
                 <p className="text-base sm:text-lg md:text-xl text-on-surface-variant max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed font-body">
                   CFTV, alarmes, controle de acesso, portões automáticos, cabos e
-                  energia solar. Revenda autorizada Hikvision, Intelbras e Dahua,
+                  energia solar. Revenda autorizada Hikvision,
                   com pronta entrega em quatro unidades no estado.
                 </p>
               </StaggerItem>

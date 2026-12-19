@@ -17,7 +17,7 @@ import {
 import { UNITS, SITE_EMAIL, SITE_PHONE } from "@/lib/seo";
 import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
 
-const WHATSAPP_URL = "https://wa.me/5567999943090";
+const WHATSAPP_URL = "https://wa.me/5567992381330";
 
 const IconInstagram = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -203,7 +203,7 @@ export default function Footer() {
           <p className="hidden md:block text-neutral-500 text-sm font-body leading-relaxed max-w-sm">
             Distribuidora de segurança eletrônica em Mato Grosso do Sul: CFTV,
             alarmes, controle de acesso, automatização de portões e energia
-            solar. Revenda autorizada Hikvision, Intelbras e Dahua.
+            solar. Revenda autorizada Hikvision.
           </p>
           <div className="flex gap-2 md:gap-3">
             {socials.map(({ label, href, Icon }) => (

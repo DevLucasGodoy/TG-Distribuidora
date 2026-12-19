@@ -46,8 +46,6 @@ export const metadata: Metadata = {
     'controle de acesso MS',
     'automatização de portões',
     'revenda Hikvision',
-    'revenda Intelbras',
-    'revenda Dahua',
     'energia solar MS',
     'TG Distribuidora',
   ],
